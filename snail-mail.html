@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Monthly Snail Mail &amp; Zine from Sarasota · Electric Palms</title>
 
-<meta name="description" content="Electric Palms isn't on social media. Join the waitlist for our monthly snail mail of local art, poetry and events.">
+<meta name="description" content="Electric Palms isn't on social media. Subscribe to our monthly Snail Mail of local art, poetry and events.">
 <link rel="canonical" href="https://electricpalmsevents.com/snail-mail.html"><link rel="alternate" hreflang="en" href="https://electricpalmsevents.com/snail-mail.html"><link rel="alternate" hreflang="es" href="https://electricpalmsevents.com/es/snail-mail.html"><link rel="alternate" hreflang="pt-BR" href="https://electricpalmsevents.com/pt/snail-mail.html"><link rel="alternate" hreflang="x-default" href="https://electricpalmsevents.com/snail-mail.html">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Electric Palms Events"><meta property="og:title" content="Monthly Snail Mail &amp; Zine from Sarasota · Electric Palms"><meta property="og:description" content="Electric Palms isn't on social media. Join the waitlist for our monthly snail mail of local art, poetry and events."><meta property="og:url" content="https://electricpalmsevents.com/snail-mail.html"><meta property="og:locale" content="en_US"><meta property="og:image" content="https://electricpalmsevents.com/img/share.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Electric Palms Events"><meta property="og:title" content="Monthly Snail Mail &amp; Zine from Sarasota · Electric Palms"><meta property="og:description" content="Electric Palms isn't on social media. Subscribe to our monthly Snail Mail of local art, poetry and events."><meta property="og:url" content="https://electricpalmsevents.com/snail-mail.html"><meta property="og:locale" content="en_US"><meta property="og:image" content="https://electricpalmsevents.com/img/share.png"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#EBE9F3">
 
 <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
@@ -26,8 +26,34 @@
   .nav ul .menu-lang a { display: inline-flex; padding: 8px 12px; border-radius: 0; }
   .nav ul .menu-lang a:hover { background: none; }
 }
-/* Snail mail plans: plain columns with a colored rule, no boxes */
-.plans { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 56px); margin-top: clamp(32px, 5vw, 48px); }
+/* Snail Mail page: photo of a real letter, background cut out */
+.mail-hero-art { width: min(100%, 400px); }
+.inside.inside-list { grid-template-columns: 1fr; }
+.inside.inside-list .envelope { grid-template-columns: 1fr 1fr; column-gap: clamp(24px, 5vw, 56px); }
+.inside.inside-list .envelope li { align-content: start; }
+@media (max-width: 700px) { .inside.inside-list .envelope { grid-template-columns: 1fr; } }
+/* Terms & Privacy page: one readable column */
+.legal { max-width: 68ch; }
+.legal h2 { margin: 40px 0 8px; }
+.legal h2:first-child { margin-top: 0; }
+.legal h3 { margin: 24px 0 6px; }
+.legal p, .legal ul { margin: 0 0 12px; }
+.legal li { margin-bottom: 6px; }
+/* Snail Mail plans as an accordion: plain rows with a colored rule, no boxes */
+.plans.acc { grid-template-columns: 1fr; gap: 0; max-width: 860px; }
+.plans.acc .plan { padding: 0; }
+.plans.acc .plan:last-child { border-bottom: 1px solid var(--line); }
+.plans.acc summary { display: flex; align-items: baseline; gap: 12px 20px; flex-wrap: wrap; padding: 18px 44px 18px 0; cursor: pointer; list-style: none; position: relative; }
+.plans.acc summary::-webkit-details-marker { display: none; }
+.plans.acc summary::before, .plans.acc summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 18px; height: 3px; margin-top: -1.5px; border-radius: 2px; background: var(--purple); }
+.plans.acc summary::before { transform: rotate(90deg); }
+.plans.acc details[open] summary::before { display: none; }
+.plans.acc summary h3, .plans.acc summary .price { margin: 0; }
+.plans.acc summary:focus-visible { outline: 3px solid #56479D; outline-offset: 4px; border-radius: 6px; }
+.plans.acc .acc-body { padding: 0 0 22px; max-width: 68ch; }
+/* Snail Mail plans: plain columns with a colored rule, no boxes */
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 5vw, 56px); margin-top: clamp(32px, 5vw, 48px); }
+@media (max-width: 980px) { .plans { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 700px) { .plans { grid-template-columns: 1fr; } }
 .plan { border-top: 3px solid var(--accent); padding-top: 18px; }
 .plan h3 { margin: 0 0 6px; }
@@ -96,7 +122,7 @@ section.band:not(.tint) + section.band.tint { padding-top: clamp(48px, 7vw, 88px
 .hero-copy { display: grid; gap: 20px; min-width: 0; }
 .hero-art { justify-self: center; width: min(100%, 360px); }
 .hero-logo { grid-column: 1 / -1; justify-self: center; width: clamp(180px, 22vw, 260px); height: auto; }
-/* Heroes without art (Home, About, Events & Services, Snail mail) use the full width; the headline grows to fill it,
+/* Heroes without art (Home, About, Events & Services, Snail Mail) use the full width; the headline grows to fill it,
    while paragraphs keep a comfortable reading width */
 .hero-full { grid-column: 1 / -1; }
 .hero-full h1 { font-size: clamp(1.9rem, 5.4vw, 4.6rem); }
@@ -145,6 +171,14 @@ section.band:not(.tint) + section.band.tint { padding-top: clamp(48px, 7vw, 88px
 .callout .eyebrow { color: var(--yellow); }
 .callout p { color: #DDD8F5; max-width: 60ch; }
 .callout .btn { justify-self: start; }
+.mail-callout { background: #fff; border-radius: var(--r); padding: clamp(24px, 4vw, 44px); margin-bottom: clamp(40px, 6vw, 72px); }
+.mail-callout .head { margin-bottom: 18px; }
+.mail-callout .callout-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 24px; }
+.mail-callout .callout-buy p { margin: 0; }
+.acc-title { font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: 18px; }
+.gift-col > * { max-width: 860px; }
+.gift-col h2 { margin-bottom: 28px; }
+.mail-callout h2 { font-size: clamp(1.4rem, 3vw, 2rem); }
 
 form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: clamp(18px, 3vw, 28px); min-width: 0; }
 .field { display: grid; gap: 6px; min-width: 0; }
@@ -167,7 +201,7 @@ footer nav a { text-decoration: none; color: var(--ink); }
 footer small { font-size: .82rem; color: var(--ink2); }
 footer small a { color: var(--ink2); }
 
-/* Snail mail */
+/* Snail Mail */
 .mail-hero { background: linear-gradient(135deg, #FFF7D6, var(--bg2)); }
 .envelope { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; padding: 0; margin: 0; }
 .envelope li { list-style: none; background: #fff; border-radius: 14px; padding: 18px 14px; text-align: center; display: grid; gap: 8px; border: 1px solid var(--line); border-top: 6px solid var(--accent); font-weight: 700; font-size: .92rem; }
@@ -299,7 +333,7 @@ section.band.sp-hero + section.band, section.band + section.band.sp-next { paddi
 .sp-next .card .btn { justify-self: start; margin-top: 6px; }
 @media (max-width: 760px) { .sp-hero .wrap { grid-template-columns: minmax(0, 1fr); } }
 
-/* Snail mail mock-up: mini zine, 4x6 sunset photo, three round 2-inch stickers.
+/* Snail Mail mock-up: mini zine, 4x6 sunset photo, three round 2-inch stickers.
    Drawn to scale: 1 inch = 9.5% of the mock-up's width (photo 6 in, zine 2.75 x 4.25 in, stickers 2 in). */
 .mock2 { position: relative; aspect-ratio: 1 / 1; width: 100%; max-width: 440px; justify-self: center; container-type: inline-size; }
 .mock2 > * { position: absolute; }
@@ -334,7 +368,7 @@ section.band.sp-hero + section.band, section.band + section.band.sp-next { paddi
   <div class="wrap">
     <a class="brand" href="index.html"><img src="img/logo-simple.webp" alt="" width="42" height="42">Electric Palms Events</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-    <ul id="menu"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="events.html">Services</a></li><li><a href="creatives.html">Call for Creatives</a></li><li><a href="snail-mail.html" aria-current="page">Snail mail</a></li><li class="menu-lang"><nav class="lang-switch" aria-label="Language / Idioma"><a href="snail-mail.html" hreflang="en" lang="en" aria-current="true"><abbr title="English">EN</abbr></a><a href="es/snail-mail.html" hreflang="es" lang="es"><abbr title="Español">ES</abbr></a><a href="pt/snail-mail.html" hreflang="pt-BR" lang="pt-BR"><abbr title="Português">PT</abbr></a></nav></li></ul>
+    <ul id="menu"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="events.html">Services</a></li><li><a href="creatives.html">Call for Creatives</a></li><li><a href="snail-mail.html" aria-current="page">Snail Mail</a></li><li class="menu-lang"><nav class="lang-switch" aria-label="Language / Idioma"><a href="snail-mail.html" hreflang="en" lang="en" aria-current="true"><abbr title="English">EN</abbr></a><a href="es/snail-mail.html" hreflang="es" lang="es"><abbr title="Español">ES</abbr></a><a href="pt/snail-mail.html" hreflang="pt-BR" lang="pt-BR"><abbr title="Português">PT</abbr></a></nav></li></ul>
     <nav class="lang-switch" aria-label="Language / Idioma"><a href="snail-mail.html" hreflang="en" lang="en" aria-current="true"><abbr title="English">EN</abbr></a><a href="es/snail-mail.html" hreflang="es" lang="es"><abbr title="Español">ES</abbr></a><a href="pt/snail-mail.html" hreflang="pt-BR" lang="pt-BR"><abbr title="Português">PT</abbr></a></nav>
   </div>
 </header>
@@ -342,51 +376,69 @@ section.band.sp-hero + section.band, section.band + section.band.sp-next { paddi
 
 <section class="hero band mail-hero">
   <div class="wrap">
-    <div class="hero-copy hero-full">
-      <span class="stamp">Coming soon</span>
-      <h1>Sign up for snail mail!</h1>
-      <p class="lead">Electric Palms isn't on social media, on purpose. We want to pull you off your phone and into the moment. This monthly snail mail subscription sends a letter to your mailbox, featuring the latest edition of the mini-zine <i>Electric Palms Monthly</i>.</p>
-      <div class="cta-row"><a class="btn btn-primary" href="#signup">Join the waitlist!</a></div>
+    <div class="hero-copy">
+      <h1>Sign up for Snail Mail!</h1>
+      <p class="lead">Remember that feeling of getting a letter from someone you love in the mail? Subscribe to our mini zine <i>Electric Palms Monthly</i> for a regular dose of mindfulness.</p>
+      <p class="lead">We'll deliver a curated set of activities, local art, and surprise bonus items to your mailbox once a month.</p>
+      <div class="cta-row"><a class="btn btn-primary" href="#plans">Subscribe now!</a><a class="btn" href="https://buy.stripe.com/00w9AUcbGexEeRX0s59ws02">Try one month</a><a class="btn" href="#gift">Gift a year of Snail Mail!</a></div>
     </div>
+    <figure class="hero-art mail-hero-art">
+      <img src="img/snail-mail-envelope.webp" alt="A kraft envelope holding the Electric Palms Monthly mini zine, a postcard of alligators dancing with headphones, and an Electric Palms bookmark" width="900" height="1071">
+    </figure>
   </div>
 </section>
 
 <section class="band" style="padding-top: clamp(48px, 7vw, 88px)">
   <div class="wrap">
-    <div class="head"><h2>$15 a month</h2></div>
-    <div class="inside">
-      <div class="mock2" role="img" aria-label="Mock-up of a snail mail letter, drawn to scale: the Electric Palms Monthly mini zine, a 4x6 photo of a Sarasota sunset with palm trees, and three round 2-inch stickers: the alligator, the Electric Palms logo, and the alligator dancing between palm trees">
-          <div class="m-env-back" aria-hidden="true"></div>
-          <div class="m-zine" aria-hidden="true"><img src="img/logo-simple.webp" alt="" width="300" height="300"><b>Electric Palms Monthly</b><span>No. 01</span></div>
-          <div class="m-photo" aria-hidden="true"><svg viewBox="0 0 150 100" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#56479D"/><stop offset=".45" stop-color="#F27AAA"/><stop offset=".8" stop-color="#FDB36B"/><stop offset="1" stop-color="#FAED23"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F07BB0"/><stop offset="1" stop-color="#3B2F7A"/></linearGradient></defs><rect width="150" height="64" fill="url(#sky)"/><circle cx="96" cy="62" r="14" fill="#FAED23"/><rect y="62" width="150" height="38" fill="url(#sea)"/><g fill="#FAED23" opacity=".7"><rect x="84" y="67" width="24" height="1.6" rx=".8"/><rect x="88" y="72" width="16" height="1.4" rx=".7"/><rect x="91" y="77" width="10" height="1.2" rx=".6"/></g><g fill="#1E1646"><path d="M22 100 C24 80 26 66 30 50 L32 50 C29 66 28 82 28 100Z"/><path d="M31 50 c-10 -6 -20 -4 -26 2 c8 -2 16 -2 26 -1z M31 50 c-6 -8 -16 -10 -22 -8 c8 2 15 4 22 9z M31 50 c4 -9 12 -13 22 -12 c-8 2 -15 6 -21 13z M31 50 c10 -4 20 -1 26 6 c-9 -3 -17 -4 -26 -5z M31 50 c0 -9 4 -15 9 -18 c-3 5 -6 11 -8 18z"/><path d="M128 100 C127 86 125 76 121 64 L123 63.5 C126 76 129 86 131 100Z"/><path d="M122 64 c-8 -4 -15 -2 -19 2 c6 -1 12 -1 19 -1z M122 64 c-3 -7 -10 -9 -15 -7 c6 2 11 4 15 8z M122 64 c4 -7 10 -9 17 -8 c-6 1 -12 4 -16 9z M122 64 c8 -2 15 1 18 6 c-6 -2 -12 -4 -18 -5z"/><rect y="94" width="150" height="6"/></g></svg></div>
-          <div class="m-env-front" aria-hidden="true"></div>
-          <div class="m-stk s-croc" aria-hidden="true"><img src="img/croc.webp" alt="" width="800" height="800"></div>
-          <div class="m-stk s-logo" aria-hidden="true"><img src="img/logo-trim.webp" alt="" width="813" height="749"></div>
-          <div class="m-stk s-trees" aria-hidden="true"><img src="img/art-v2-soft.webp" alt="" width="900" height="1200"></div>
-          <span class="m-label l-zine" aria-hidden="true">Mini zine</span>
-          <span class="m-label l-photo" aria-hidden="true">4x6 sunset photo</span>
-          <span class="m-label l-stk" aria-hidden="true">Three 2-inch stickers</span>
-          <span class="m-tag" aria-hidden="true">Mock-up</span>
-        </div>
+    <div class="mail-callout" id="plans">
+    <div class="head"><h2>What&#39;s included in Standard Delivery:</h2></div>
+    <div class="inside inside-list">
     <ul class="envelope">
       <li style="--accent: var(--pink)">Electric Palms Monthly<span>Our 8-page mini zine inspired by Sarasota.</span><span>Bonus: an area-specific highlight of upcoming events.</span></li>
       <li style="--accent: var(--yellow)">Custom stickers<span>Designed in house or by a featured artist.</span></li>
-      <li style="--accent: var(--sky)">Premium 4x6 photograph of a Sarasota sunset</li>
-      <li style="--accent: var(--teal)">One surprise bonus!<span>Each month comes with a surprise item: it might be a postcard or mini print, embroidered patch, button or pin, temporary tattoos, or something else!</span></li>
+      <li style="--accent: var(--sky)">4x6 artist print<span>A print by a local artist or a photograph of a Sarasota sunset.</span></li>
+      <li style="--accent: var(--teal)">One surprise bonus!<span>Like buttons, miniature art, temporary tattoos or embroidered patches.</span></li>
     </ul>
     </div>
-    <div class="plans">
-      <div class="plan" style="--accent: var(--teal)">
-        <h3>Snail mail</h3>
-        <p class="price">$15 <small>a month</small></p>
-        <p>Everything above, in your mailbox every month.</p>
-      </div>
-      <div class="plan" style="--accent: var(--pink)">
-        <h3>Add Electric Arts Quarterly</h3>
-        <p class="price">+$20 <small>a quarter</small></p>
+    <div class="callout-buy"><p><a class="btn btn-primary" href="https://buy.stripe.com/7sYbJ28Zu9dkh05b6J9ws00">Subscribe for $15 a month</a></p></div>
+    </div>
+    <h2 class="acc-title">Subscription Options</h2>
+    <div class="plans acc">
+      <details class="plan" style="--accent: var(--sky)">
+        <summary><h3>Fan Mail</h3><p class="price">$5 <small>a month</small></p></summary>
+        <div class="acc-body">
+        <p>Just <i>Electric Palms Monthly</i> and the upcoming events for your area, in your mailbox every month. No stickers, prints or bonus items.</p>
+        <p><a class="btn" href="https://buy.stripe.com/dRm00k2B60GO39fdeR9ws01">Subscribe for $5 a month</a></p>
+        </div>
+      </details>
+      <details class="plan" style="--accent: var(--yellow)">
+        <summary><h3>Special Delivery</h3><p class="price">$20 <small>one time</small></p></summary>
+        <div class="acc-body">
+        <p>Just want to try it out? Get everything in Standard Delivery one time, with no subscription.</p>
+        <p><a class="btn" href="https://buy.stripe.com/00w9AUcbGexEeRX0s59ws02">Get a Special Delivery for $20</a></p>
+        </div>
+      </details>
+      <details class="plan" style="--accent: var(--pink)">
+        <summary><h3>Add Electric Arts Quarterly</h3><p class="price">+$20 <small>a quarter</small></p></summary>
+        <div class="acc-body">
         <p>Premium subscribers also get <i>Electric Arts Quarterly</i>, a deluxe half-page zine that comes with an upgraded bonus item: artisanal soap or candles, unique mini 3D prints, and more.</p>
-        <p class="muted">Charged once a quarter, in March, June, September and December.</p>
-      </div>
+        <p class="muted">Add it anytime. Boxes ship in March, June, September and December, and you are only charged when one ships.</p>
+        <p><a class="btn" href="https://buy.stripe.com/bJe8wQ0sY4X41170s59ws03">Add Electric Arts Quarterly</a></p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="gift" style="padding-top:0">
+  <div class="wrap gift-col">
+    <p class="eyebrow">Give Snail Mail</p>
+    <h2>Give the gift of Snail Mail for Christmas!</h2>
+    <div class="plan" style="--accent: var(--yellow)">
+      <h3>A Year of Snail Mail</h3>
+      <p class="price">$120 <small>one time</small></p>
+      <p>Everything in a Standard Delivery subscription, every month for twelve months, sent straight to someone you love. Paid once, with no renewal. At checkout, add their mailing address and a note for them. We&#39;ll send you a card to print at home for under the tree.</p>
+      <p><a class="btn btn-primary" href="https://buy.stripe.com/bJe8wQcbGaho25b3Eh9ws04">Give a year of Snail Mail</a></p>
     </div>
   </div>
 </section>
@@ -394,13 +446,12 @@ section.band.sp-hero + section.band, section.band + section.band.sp-next { paddi
 <section class="band tint">
   <div class="wrap split" style="align-items:start">
     <div class="copy">
-      <p class="eyebrow">Join the waitlist</p>
-      <h2>Be first in line for snail mail.</h2>
-      <p class="lead">Snail mail sign-ups open soon. Leave your name and email for updates.</p>
+      <p class="eyebrow">How it works</p>
+      <h2>Real mail, no fuss.</h2>
     </div>
-    <div class="gform" id="signup" style="--h: 1030px; --hp: 1240px">
-      <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeXbAjpZUbPkOPQr4JNQ40Ydco9G6fe39qIPnhhdrVJA5d2jA/viewform?embedded=true" title="Snail mail waitlist form" loading="lazy">Loading the form…</iframe>
-      <p class="form-note">We will only email you about snail mail, and never share your details. Form not showing? You can <a href="https://docs.google.com/forms/d/e/1FAIpQLSeXbAjpZUbPkOPQr4JNQ40Ydco9G6fe39qIPnhhdrVJA5d2jA/viewform" target="_blank" rel="noopener">open it in a new tab</a>.</p>
+    <div class="copy">
+      <p>Checkout is safe and secure through Stripe. Your card is charged once a month, and you can cancel anytime from the link in your receipt email.</p>
+      <p>Questions? Call <a href="tel:+19414449434">941.444.9434</a> or email electricpalmsevents@gmail.com.</p>
     </div>
   </div>
 </section>
@@ -409,9 +460,9 @@ section.band.sp-hero + section.band, section.band + section.band.sp-next { paddi
 <footer class="band">
   <div class="wrap">
     <a class="brand" href="index.html"><img src="img/logo-simple.webp" alt="" width="42" height="42">Electric Palms Events</a>
-    <nav aria-label="Footer"><a href="index.html">Home</a><a href="about.html">About</a><a href="events.html">Services</a><a href="creatives.html">Call for Creatives</a><a href="snail-mail.html">Snail mail</a></nav>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="about.html">About</a><a href="events.html">Services</a><a href="creatives.html">Call for Creatives</a><a href="snail-mail.html">Snail Mail</a></nav>
     <nav class="lang-switch lang-foot" aria-label="Language / Idioma"><a href="snail-mail.html" hreflang="en" lang="en" aria-current="true"><abbr title="English">EN</abbr></a><a href="es/snail-mail.html" hreflang="es" lang="es"><abbr title="Español">ES</abbr></a><a href="pt/snail-mail.html" hreflang="pt-BR" lang="pt-BR"><abbr title="Português">PT</abbr></a></nav>
-    <small><a href="tel:+19414449434">941.444.9434</a> · electricpalmsevents@gmail.com · Sarasota, FL · © 2026</small>
+    <small><a href="tel:+19414449434">941.444.9434</a> · electricpalmsevents@gmail.com · Sarasota, FL · © 2026 · <a href="terms.html">Terms &amp; Privacy</a></small>
   </div>
   <div class="wrap foot-quote">
     <figure aria-label="Quote">
