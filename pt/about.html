@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Sobre a Electric Palms · Eventos comunitários em Sarasota</title>
 
-<meta name="description" content="A Electric Palms quer ajudar você a estar aqui e agora, com snail mail (cartas pelo correio) e silent discos feitas para o povo de Sarasota.">
+<meta name="description" content="A Electric Palms quer ajudar você a estar aqui e agora, com Snail Mail (cartas pelo correio) e silent discos feitas para o povo de Sarasota.">
 <link rel="canonical" href="https://electricpalmsevents.com/pt/about.html"><link rel="alternate" hreflang="en" href="https://electricpalmsevents.com/about.html"><link rel="alternate" hreflang="es" href="https://electricpalmsevents.com/es/about.html"><link rel="alternate" hreflang="pt-BR" href="https://electricpalmsevents.com/pt/about.html"><link rel="alternate" hreflang="x-default" href="https://electricpalmsevents.com/about.html">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Electric Palms Events"><meta property="og:title" content="Sobre a Electric Palms · Eventos comunitários em Sarasota"><meta property="og:description" content="A Electric Palms quer ajudar você a estar aqui e agora, com snail mail (cartas pelo correio) e silent discos feitas para o povo de Sarasota."><meta property="og:url" content="https://electricpalmsevents.com/pt/about.html"><meta property="og:locale" content="pt_BR"><meta property="og:image" content="https://electricpalmsevents.com/img/share.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Electric Palms Events"><meta property="og:title" content="Sobre a Electric Palms · Eventos comunitários em Sarasota"><meta property="og:description" content="A Electric Palms quer ajudar você a estar aqui e agora, com Snail Mail (cartas pelo correio) e silent discos feitas para o povo de Sarasota."><meta property="og:url" content="https://electricpalmsevents.com/pt/about.html"><meta property="og:locale" content="pt_BR"><meta property="og:image" content="https://electricpalmsevents.com/img/share.png"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#EBE9F3">
 
 <link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
@@ -26,8 +26,12 @@
   .nav ul .menu-lang a { display: inline-flex; padding: 8px 12px; border-radius: 0; }
   .nav ul .menu-lang a:hover { background: none; }
 }
-/* Snail mail page: photo of a real letter, background cut out */
-.mail-photo { width: 100%; max-width: 400px; height: auto; justify-self: center; }
+/* Snail Mail page: photo of a real letter, background cut out */
+.mail-hero-art { width: min(100%, 400px); }
+.inside.inside-list { grid-template-columns: 1fr; }
+.inside.inside-list .envelope { grid-template-columns: 1fr 1fr; column-gap: clamp(24px, 5vw, 56px); }
+.inside.inside-list .envelope li { align-content: start; }
+@media (max-width: 700px) { .inside.inside-list .envelope { grid-template-columns: 1fr; } }
 /* Terms & Privacy page: one readable column */
 .legal { max-width: 68ch; }
 .legal h2 { margin: 40px 0 8px; }
@@ -35,7 +39,19 @@
 .legal h3 { margin: 24px 0 6px; }
 .legal p, .legal ul { margin: 0 0 12px; }
 .legal li { margin-bottom: 6px; }
-/* Snail mail plans: plain columns with a colored rule, no boxes */
+/* Snail Mail plans as an accordion: plain rows with a colored rule, no boxes */
+.plans.acc { grid-template-columns: 1fr; gap: 0; max-width: 860px; }
+.plans.acc .plan { padding: 0; }
+.plans.acc .plan:last-child { border-bottom: 1px solid var(--line); }
+.plans.acc summary { display: flex; align-items: baseline; gap: 12px 20px; flex-wrap: wrap; padding: 18px 44px 18px 0; cursor: pointer; list-style: none; position: relative; }
+.plans.acc summary::-webkit-details-marker { display: none; }
+.plans.acc summary::before, .plans.acc summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 18px; height: 3px; margin-top: -1.5px; border-radius: 2px; background: var(--purple); }
+.plans.acc summary::before { transform: rotate(90deg); }
+.plans.acc details[open] summary::before { display: none; }
+.plans.acc summary h3, .plans.acc summary .price { margin: 0; }
+.plans.acc summary:focus-visible { outline: 3px solid #56479D; outline-offset: 4px; border-radius: 6px; }
+.plans.acc .acc-body { padding: 0 0 22px; max-width: 68ch; }
+/* Snail Mail plans: plain columns with a colored rule, no boxes */
 .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 5vw, 56px); margin-top: clamp(32px, 5vw, 48px); }
 @media (max-width: 980px) { .plans { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 700px) { .plans { grid-template-columns: 1fr; } }
@@ -106,7 +122,7 @@ section.band:not(.tint) + section.band.tint { padding-top: clamp(48px, 7vw, 88px
 .hero-copy { display: grid; gap: 20px; min-width: 0; }
 .hero-art { justify-self: center; width: min(100%, 360px); }
 .hero-logo { grid-column: 1 / -1; justify-self: center; width: clamp(180px, 22vw, 260px); height: auto; }
-/* Heroes without art (Home, About, Events & Services, Snail mail) use the full width; the headline grows to fill it,
+/* Heroes without art (Home, About, Events & Services, Snail Mail) use the full width; the headline grows to fill it,
    while paragraphs keep a comfortable reading width */
 .hero-full { grid-column: 1 / -1; }
 .hero-full h1 { font-size: clamp(1.9rem, 5.4vw, 4.6rem); }
@@ -155,6 +171,14 @@ section.band:not(.tint) + section.band.tint { padding-top: clamp(48px, 7vw, 88px
 .callout .eyebrow { color: var(--yellow); }
 .callout p { color: #DDD8F5; max-width: 60ch; }
 .callout .btn { justify-self: start; }
+.mail-callout { background: #fff; border-radius: var(--r); padding: clamp(24px, 4vw, 44px); margin-bottom: clamp(40px, 6vw, 72px); }
+.mail-callout .head { margin-bottom: 18px; }
+.mail-callout .callout-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 24px; }
+.mail-callout .callout-buy p { margin: 0; }
+.acc-title { font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: 18px; }
+.gift-col > * { max-width: 860px; }
+.gift-col h2 { margin-bottom: 28px; }
+.mail-callout h2 { font-size: clamp(1.4rem, 3vw, 2rem); }
 
 form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: clamp(18px, 3vw, 28px); min-width: 0; }
 .field { display: grid; gap: 6px; min-width: 0; }
@@ -177,7 +201,7 @@ footer nav a { text-decoration: none; color: var(--ink); }
 footer small { font-size: .82rem; color: var(--ink2); }
 footer small a { color: var(--ink2); }
 
-/* Snail mail */
+/* Snail Mail */
 .mail-hero { background: linear-gradient(135deg, #FFF7D6, var(--bg2)); }
 .envelope { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; padding: 0; margin: 0; }
 .envelope li { list-style: none; background: #fff; border-radius: 14px; padding: 18px 14px; text-align: center; display: grid; gap: 8px; border: 1px solid var(--line); border-top: 6px solid var(--accent); font-weight: 700; font-size: .92rem; }
@@ -309,7 +333,7 @@ section.band.sp-hero + section.band, section.band + section.band.sp-next { paddi
 .sp-next .card .btn { justify-self: start; margin-top: 6px; }
 @media (max-width: 760px) { .sp-hero .wrap { grid-template-columns: minmax(0, 1fr); } }
 
-/* Snail mail mock-up: mini zine, 4x6 sunset photo, three round 2-inch stickers.
+/* Snail Mail mock-up: mini zine, 4x6 sunset photo, three round 2-inch stickers.
    Drawn to scale: 1 inch = 9.5% of the mock-up's width (photo 6 in, zine 2.75 x 4.25 in, stickers 2 in). */
 .mock2 { position: relative; aspect-ratio: 1 / 1; width: 100%; max-width: 440px; justify-self: center; container-type: inline-size; }
 .mock2 > * { position: absolute; }
@@ -344,7 +368,7 @@ section.band.sp-hero + section.band, section.band + section.band.sp-next { paddi
   <div class="wrap">
     <a class="brand" href="index.html"><img src="../img/logo-simple.webp" alt="" width="42" height="42">Electric Palms Events</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-    <ul id="menu"><li><a href="index.html">Início</a></li><li><a href="about.html" aria-current="page">Sobre nós</a></li><li><a href="events.html">Serviços</a></li><li><a href="creatives.html">Chamada para criativos</a></li><li><a href="snail-mail.html">Snail mail</a></li><li class="menu-lang"><nav class="lang-switch" aria-label="Language / Idioma"><a href="../about.html" hreflang="en" lang="en"><abbr title="English">EN</abbr></a><a href="../es/about.html" hreflang="es" lang="es"><abbr title="Español">ES</abbr></a><a href="../pt/about.html" hreflang="pt-BR" lang="pt-BR" aria-current="true"><abbr title="Português">PT</abbr></a></nav></li></ul>
+    <ul id="menu"><li><a href="index.html">Início</a></li><li><a href="about.html" aria-current="page">Sobre nós</a></li><li><a href="events.html">Serviços</a></li><li><a href="creatives.html">Chamada para criativos</a></li><li><a href="snail-mail.html">Snail Mail</a></li><li class="menu-lang"><nav class="lang-switch" aria-label="Language / Idioma"><a href="../about.html" hreflang="en" lang="en"><abbr title="English">EN</abbr></a><a href="../es/about.html" hreflang="es" lang="es"><abbr title="Español">ES</abbr></a><a href="../pt/about.html" hreflang="pt-BR" lang="pt-BR" aria-current="true"><abbr title="Português">PT</abbr></a></nav></li></ul>
     <nav class="lang-switch" aria-label="Language / Idioma"><a href="../about.html" hreflang="en" lang="en"><abbr title="English">EN</abbr></a><a href="../es/about.html" hreflang="es" lang="es"><abbr title="Español">ES</abbr></a><a href="../pt/about.html" hreflang="pt-BR" lang="pt-BR" aria-current="true"><abbr title="Português">PT</abbr></a></nav>
   </div>
 </header>
@@ -355,7 +379,7 @@ section.band.sp-hero + section.band, section.band + section.band.sp-next { paddi
     <div class="hero-copy hero-full">
       <p class="eyebrow">Sobre a Electric Palms</p>
       <h1>A Electric Palms quer ajudar você a estar aqui e agora: Be Here Now.</h1>
-      <p class="lead">Sarasota está mudando, e é hora de a comunidade local acompanhar seus novos moradores. Nossa missão é dar força ao povo de Sarasota para criar memórias e conexões de verdade. Seja pelo snail mail (cartas pelo correio) ou por uma silent disco no seu bairro, queremos trazer o mundo até você.</p>
+      <p class="lead">Sarasota está mudando, e é hora de a comunidade local acompanhar seus novos moradores. Nossa missão é dar força ao povo de Sarasota para criar memórias e conexões de verdade. Seja pelo Snail Mail (cartas pelo correio) ou por uma silent disco no seu bairro, queremos trazer o mundo até você.</p>
       <p class="eyebrow">Nossos valores</p>
       <ul class="facts" aria-label="Nossos valores"><li>Acessibilidade</li><li>Sustentabilidade</li><li>Conexão</li><li>Crescer brincando</li></ul>
     </div>
@@ -367,7 +391,7 @@ section.band.sp-hero + section.band, section.band + section.band.sp-next { paddi
     <p class="eyebrow">Nossa política de redes sociais</p>
     <h2>Você não vai encontrar a gente nas redes sociais.</h2>
     <p class="lead">As redes sociais têm seu lugar, mas não na Electric Palms. Ficamos offline sempre que dá, então nosso site é o único lugar digital onde você encontra a gente.</p>
-    <p class="muted">Nossas novidades chegam pelo <a href="snail-mail.html">snail mail</a> (cartas pelo correio), nossos eventos são presenciais, e o melhor jeito de falar com a gente é ligar para <a href="tel:+19414449434">941.444.9434</a> ou mandar um e-mail para electricpalmsevents@gmail.com.</p>
+    <p class="muted">Nossas novidades chegam pelo <a href="snail-mail.html">Snail Mail</a> (cartas pelo correio), nossos eventos são presenciais, e o melhor jeito de falar com a gente é ligar para <a href="tel:+19414449434">941.444.9434</a> ou mandar um e-mail para electricpalmsevents@gmail.com.</p>
   </div>
 </section>
 
@@ -381,7 +405,7 @@ section.band.sp-hero + section.band, section.band + section.band.sp-next { paddi
 <footer class="band">
   <div class="wrap">
     <a class="brand" href="index.html"><img src="../img/logo-simple.webp" alt="" width="42" height="42">Electric Palms Events</a>
-    <nav aria-label="Rodapé"><a href="index.html">Início</a><a href="about.html">Sobre nós</a><a href="events.html">Serviços</a><a href="creatives.html">Chamada para criativos</a><a href="snail-mail.html">Snail mail</a></nav>
+    <nav aria-label="Rodapé"><a href="index.html">Início</a><a href="about.html">Sobre nós</a><a href="events.html">Serviços</a><a href="creatives.html">Chamada para criativos</a><a href="snail-mail.html">Snail Mail</a></nav>
     <nav class="lang-switch lang-foot" aria-label="Language / Idioma"><a href="../about.html" hreflang="en" lang="en"><abbr title="English">EN</abbr></a><a href="../es/about.html" hreflang="es" lang="es"><abbr title="Español">ES</abbr></a><a href="../pt/about.html" hreflang="pt-BR" lang="pt-BR" aria-current="true"><abbr title="Português">PT</abbr></a></nav>
     <small><a href="tel:+19414449434">941.444.9434</a> · electricpalmsevents@gmail.com · Sarasota, Flórida · © 2026 · <a href="terms.html">Termos e privacidade</a></small>
   </div>

@@ -26,8 +26,12 @@
   .nav ul .menu-lang a { display: inline-flex; padding: 8px 12px; border-radius: 0; }
   .nav ul .menu-lang a:hover { background: none; }
 }
-/* Snail mail page: photo of a real letter, background cut out */
-.mail-photo { width: 100%; max-width: 400px; height: auto; justify-self: center; }
+/* Snail Mail page: photo of a real letter, background cut out */
+.mail-hero-art { width: min(100%, 400px); }
+.inside.inside-list { grid-template-columns: 1fr; }
+.inside.inside-list .envelope { grid-template-columns: 1fr 1fr; column-gap: clamp(24px, 5vw, 56px); }
+.inside.inside-list .envelope li { align-content: start; }
+@media (max-width: 700px) { .inside.inside-list .envelope { grid-template-columns: 1fr; } }
 /* Terms & Privacy page: one readable column */
 .legal { max-width: 68ch; }
 .legal h2 { margin: 40px 0 8px; }
@@ -35,7 +39,19 @@
 .legal h3 { margin: 24px 0 6px; }
 .legal p, .legal ul { margin: 0 0 12px; }
 .legal li { margin-bottom: 6px; }
-/* Snail mail plans: plain columns with a colored rule, no boxes */
+/* Snail Mail plans as an accordion: plain rows with a colored rule, no boxes */
+.plans.acc { grid-template-columns: 1fr; gap: 0; max-width: 860px; }
+.plans.acc .plan { padding: 0; }
+.plans.acc .plan:last-child { border-bottom: 1px solid var(--line); }
+.plans.acc summary { display: flex; align-items: baseline; gap: 12px 20px; flex-wrap: wrap; padding: 18px 44px 18px 0; cursor: pointer; list-style: none; position: relative; }
+.plans.acc summary::-webkit-details-marker { display: none; }
+.plans.acc summary::before, .plans.acc summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 18px; height: 3px; margin-top: -1.5px; border-radius: 2px; background: var(--purple); }
+.plans.acc summary::before { transform: rotate(90deg); }
+.plans.acc details[open] summary::before { display: none; }
+.plans.acc summary h3, .plans.acc summary .price { margin: 0; }
+.plans.acc summary:focus-visible { outline: 3px solid #56479D; outline-offset: 4px; border-radius: 6px; }
+.plans.acc .acc-body { padding: 0 0 22px; max-width: 68ch; }
+/* Snail Mail plans: plain columns with a colored rule, no boxes */
 .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 5vw, 56px); margin-top: clamp(32px, 5vw, 48px); }
 @media (max-width: 980px) { .plans { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 700px) { .plans { grid-template-columns: 1fr; } }
@@ -106,7 +122,7 @@ section.band:not(.tint) + section.band.tint { padding-top: clamp(48px, 7vw, 88px
 .hero-copy { display: grid; gap: 20px; min-width: 0; }
 .hero-art { justify-self: center; width: min(100%, 360px); }
 .hero-logo { grid-column: 1 / -1; justify-self: center; width: clamp(180px, 22vw, 260px); height: auto; }
-/* Heroes without art (Home, About, Events & Services, Snail mail) use the full width; the headline grows to fill it,
+/* Heroes without art (Home, About, Events & Services, Snail Mail) use the full width; the headline grows to fill it,
    while paragraphs keep a comfortable reading width */
 .hero-full { grid-column: 1 / -1; }
 .hero-full h1 { font-size: clamp(1.9rem, 5.4vw, 4.6rem); }
@@ -155,6 +171,14 @@ section.band:not(.tint) + section.band.tint { padding-top: clamp(48px, 7vw, 88px
 .callout .eyebrow { color: var(--yellow); }
 .callout p { color: #DDD8F5; max-width: 60ch; }
 .callout .btn { justify-self: start; }
+.mail-callout { background: #fff; border-radius: var(--r); padding: clamp(24px, 4vw, 44px); margin-bottom: clamp(40px, 6vw, 72px); }
+.mail-callout .head { margin-bottom: 18px; }
+.mail-callout .callout-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 24px; }
+.mail-callout .callout-buy p { margin: 0; }
+.acc-title { font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: 18px; }
+.gift-col > * { max-width: 860px; }
+.gift-col h2 { margin-bottom: 28px; }
+.mail-callout h2 { font-size: clamp(1.4rem, 3vw, 2rem); }
 
 form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: clamp(18px, 3vw, 28px); min-width: 0; }
 .field { display: grid; gap: 6px; min-width: 0; }
@@ -177,7 +201,7 @@ footer nav a { text-decoration: none; color: var(--ink); }
 footer small { font-size: .82rem; color: var(--ink2); }
 footer small a { color: var(--ink2); }
 
-/* Snail mail */
+/* Snail Mail */
 .mail-hero { background: linear-gradient(135deg, #FFF7D6, var(--bg2)); }
 .envelope { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; padding: 0; margin: 0; }
 .envelope li { list-style: none; background: #fff; border-radius: 14px; padding: 18px 14px; text-align: center; display: grid; gap: 8px; border: 1px solid var(--line); border-top: 6px solid var(--accent); font-weight: 700; font-size: .92rem; }
@@ -309,7 +333,7 @@ section.band.sp-hero + section.band, section.band + section.band.sp-next { paddi
 .sp-next .card .btn { justify-self: start; margin-top: 6px; }
 @media (max-width: 760px) { .sp-hero .wrap { grid-template-columns: minmax(0, 1fr); } }
 
-/* Snail mail mock-up: mini zine, 4x6 sunset photo, three round 2-inch stickers.
+/* Snail Mail mock-up: mini zine, 4x6 sunset photo, three round 2-inch stickers.
    Drawn to scale: 1 inch = 9.5% of the mock-up's width (photo 6 in, zine 2.75 x 4.25 in, stickers 2 in). */
 .mock2 { position: relative; aspect-ratio: 1 / 1; width: 100%; max-width: 440px; justify-self: center; container-type: inline-size; }
 .mock2 > * { position: absolute; }
@@ -344,7 +368,7 @@ section.band.sp-hero + section.band, section.band + section.band.sp-next { paddi
   <div class="wrap">
     <a class="brand" href="index.html"><img src="../img/logo-simple.webp" alt="" width="42" height="42">Electric Palms Events</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
-    <ul id="menu"><li><a href="index.html">Inicio</a></li><li><a href="about.html">Nosotros</a></li><li><a href="events.html">Servicios</a></li><li><a href="creatives.html" aria-current="page">Convocatoria creativa</a></li><li><a href="snail-mail.html">Snail mail</a></li><li class="menu-lang"><nav class="lang-switch" aria-label="Language / Idioma"><a href="../creatives.html" hreflang="en" lang="en"><abbr title="English">EN</abbr></a><a href="../es/creatives.html" hreflang="es" lang="es" aria-current="true"><abbr title="Español">ES</abbr></a><a href="../pt/creatives.html" hreflang="pt-BR" lang="pt-BR"><abbr title="Português">PT</abbr></a></nav></li></ul>
+    <ul id="menu"><li><a href="index.html">Inicio</a></li><li><a href="about.html">Nosotros</a></li><li><a href="events.html">Servicios</a></li><li><a href="creatives.html" aria-current="page">Convocatoria creativa</a></li><li><a href="snail-mail.html">Snail Mail</a></li><li class="menu-lang"><nav class="lang-switch" aria-label="Language / Idioma"><a href="../creatives.html" hreflang="en" lang="en"><abbr title="English">EN</abbr></a><a href="../es/creatives.html" hreflang="es" lang="es" aria-current="true"><abbr title="Español">ES</abbr></a><a href="../pt/creatives.html" hreflang="pt-BR" lang="pt-BR"><abbr title="Português">PT</abbr></a></nav></li></ul>
     <nav class="lang-switch" aria-label="Language / Idioma"><a href="../creatives.html" hreflang="en" lang="en"><abbr title="English">EN</abbr></a><a href="../es/creatives.html" hreflang="es" lang="es" aria-current="true"><abbr title="Español">ES</abbr></a><a href="../pt/creatives.html" hreflang="pt-BR" lang="pt-BR"><abbr title="Português">PT</abbr></a></nav>
   </div>
 </header>
@@ -387,7 +411,7 @@ section.band.sp-hero + section.band, section.band + section.band.sp-next { paddi
 <footer class="band">
   <div class="wrap">
     <a class="brand" href="index.html"><img src="../img/logo-simple.webp" alt="" width="42" height="42">Electric Palms Events</a>
-    <nav aria-label="Pie de página"><a href="index.html">Inicio</a><a href="about.html">Nosotros</a><a href="events.html">Servicios</a><a href="creatives.html">Convocatoria creativa</a><a href="snail-mail.html">Snail mail</a></nav>
+    <nav aria-label="Pie de página"><a href="index.html">Inicio</a><a href="about.html">Nosotros</a><a href="events.html">Servicios</a><a href="creatives.html">Convocatoria creativa</a><a href="snail-mail.html">Snail Mail</a></nav>
     <nav class="lang-switch lang-foot" aria-label="Language / Idioma"><a href="../creatives.html" hreflang="en" lang="en"><abbr title="English">EN</abbr></a><a href="../es/creatives.html" hreflang="es" lang="es" aria-current="true"><abbr title="Español">ES</abbr></a><a href="../pt/creatives.html" hreflang="pt-BR" lang="pt-BR"><abbr title="Português">PT</abbr></a></nav>
     <small><a href="tel:+19414449434">941.444.9434</a> · electricpalmsevents@gmail.com · Sarasota, Florida · © 2026 · <a href="terms.html">Términos y privacidad</a></small>
   </div>
