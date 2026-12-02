@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Snail mail y zine mensual desde Sarasota · Electric Palms</title>
 
-<meta name="description" content="Electric Palms no está en redes sociales. Únete a la lista de espera de nuestro snail mail mensual (cartas por correo) con arte, poesía y eventos locales.">
+<meta name="description" content="Electric Palms no está en redes sociales. Suscríbete a nuestro snail mail mensual (cartas por correo) con arte, poesía y eventos locales.">
 <link rel="canonical" href="https://electricpalmsevents.com/es/snail-mail.html"><link rel="alternate" hreflang="en" href="https://electricpalmsevents.com/snail-mail.html"><link rel="alternate" hreflang="es" href="https://electricpalmsevents.com/es/snail-mail.html"><link rel="alternate" hreflang="pt-BR" href="https://electricpalmsevents.com/pt/snail-mail.html"><link rel="alternate" hreflang="x-default" href="https://electricpalmsevents.com/snail-mail.html">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Electric Palms Events"><meta property="og:title" content="Snail mail y zine mensual desde Sarasota · Electric Palms"><meta property="og:description" content="Electric Palms no está en redes sociales. Únete a la lista de espera de nuestro snail mail mensual (cartas por correo) con arte, poesía y eventos locales."><meta property="og:url" content="https://electricpalmsevents.com/es/snail-mail.html"><meta property="og:locale" content="es_US"><meta property="og:image" content="https://electricpalmsevents.com/img/share.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Electric Palms Events"><meta property="og:title" content="Snail mail y zine mensual desde Sarasota · Electric Palms"><meta property="og:description" content="Electric Palms no está en redes sociales. Suscríbete a nuestro snail mail mensual (cartas por correo) con arte, poesía y eventos locales."><meta property="og:url" content="https://electricpalmsevents.com/es/snail-mail.html"><meta property="og:locale" content="es_US"><meta property="og:image" content="https://electricpalmsevents.com/img/share.png"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#EBE9F3">
 
 <link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
@@ -26,8 +26,18 @@
   .nav ul .menu-lang a { display: inline-flex; padding: 8px 12px; border-radius: 0; }
   .nav ul .menu-lang a:hover { background: none; }
 }
+/* Snail mail page: photo of a real letter, background cut out */
+.mail-photo { width: 100%; max-width: 400px; height: auto; justify-self: center; }
+/* Terms & Privacy page: one readable column */
+.legal { max-width: 68ch; }
+.legal h2 { margin: 40px 0 8px; }
+.legal h2:first-child { margin-top: 0; }
+.legal h3 { margin: 24px 0 6px; }
+.legal p, .legal ul { margin: 0 0 12px; }
+.legal li { margin-bottom: 6px; }
 /* Snail mail plans: plain columns with a colored rule, no boxes */
-.plans { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 56px); margin-top: clamp(32px, 5vw, 48px); }
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 5vw, 56px); margin-top: clamp(32px, 5vw, 48px); }
+@media (max-width: 980px) { .plans { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 700px) { .plans { grid-template-columns: 1fr; } }
 .plan { border-top: 3px solid var(--accent); padding-top: 18px; }
 .plan h3 { margin: 0 0 6px; }
@@ -343,10 +353,9 @@ section.band.sp-hero + section.band, section.band + section.band.sp-next { paddi
 <section class="hero band mail-hero">
   <div class="wrap">
     <div class="hero-copy hero-full">
-      <span class="stamp">Muy pronto</span>
       <h1>¡Suscríbete al snail mail!</h1>
       <p class="lead">Electric Palms no está en redes sociales, a propósito. Queremos sacarte del teléfono y traerte al momento. Esta suscripción mensual de snail mail (cartas por correo) envía una carta a tu buzón con la edición más reciente del mini zine <i>Electric Palms Monthly</i>.</p>
-      <div class="cta-row"><a class="btn btn-primary" href="#signup">¡Únete a la lista de espera!</a></div>
+      <div class="cta-row"><a class="btn btn-primary" href="#plans">¡Suscríbete ya!</a><a class="btn" href="#gift">¡Regala un año de snail mail!</a></div>
     </div>
   </div>
 </section>
@@ -355,38 +364,50 @@ section.band.sp-hero + section.band, section.band + section.band.sp-next { paddi
   <div class="wrap">
     <div class="head"><h2>$15 al mes</h2></div>
     <div class="inside">
-      <div class="mock2" role="img" aria-label="Maqueta de una carta de snail mail, dibujada a escala: el mini zine Electric Palms Monthly, una foto de 4x6 pulgadas de un atardecer en Sarasota con palmeras, y tres stickers redondos de 2 pulgadas: el caimán, el logo de Electric Palms y el caimán bailando entre palmeras">
-          <div class="m-env-back" aria-hidden="true"></div>
-          <div class="m-zine" aria-hidden="true"><img src="../img/logo-simple.webp" alt="" width="300" height="300"><b>Electric Palms Monthly</b><span>No. 01</span></div>
-          <div class="m-photo" aria-hidden="true"><svg viewBox="0 0 150 100" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#56479D"/><stop offset=".45" stop-color="#F27AAA"/><stop offset=".8" stop-color="#FDB36B"/><stop offset="1" stop-color="#FAED23"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F07BB0"/><stop offset="1" stop-color="#3B2F7A"/></linearGradient></defs><rect width="150" height="64" fill="url(#sky)"/><circle cx="96" cy="62" r="14" fill="#FAED23"/><rect y="62" width="150" height="38" fill="url(#sea)"/><g fill="#FAED23" opacity=".7"><rect x="84" y="67" width="24" height="1.6" rx=".8"/><rect x="88" y="72" width="16" height="1.4" rx=".7"/><rect x="91" y="77" width="10" height="1.2" rx=".6"/></g><g fill="#1E1646"><path d="M22 100 C24 80 26 66 30 50 L32 50 C29 66 28 82 28 100Z"/><path d="M31 50 c-10 -6 -20 -4 -26 2 c8 -2 16 -2 26 -1z M31 50 c-6 -8 -16 -10 -22 -8 c8 2 15 4 22 9z M31 50 c4 -9 12 -13 22 -12 c-8 2 -15 6 -21 13z M31 50 c10 -4 20 -1 26 6 c-9 -3 -17 -4 -26 -5z M31 50 c0 -9 4 -15 9 -18 c-3 5 -6 11 -8 18z"/><path d="M128 100 C127 86 125 76 121 64 L123 63.5 C126 76 129 86 131 100Z"/><path d="M122 64 c-8 -4 -15 -2 -19 2 c6 -1 12 -1 19 -1z M122 64 c-3 -7 -10 -9 -15 -7 c6 2 11 4 15 8z M122 64 c4 -7 10 -9 17 -8 c-6 1 -12 4 -16 9z M122 64 c8 -2 15 1 18 6 c-6 -2 -12 -4 -18 -5z"/><rect y="94" width="150" height="6"/></g></svg></div>
-          <div class="m-env-front" aria-hidden="true"></div>
-          <div class="m-stk s-croc" aria-hidden="true"><img src="../img/croc.webp" alt="" width="800" height="800"></div>
-          <div class="m-stk s-logo" aria-hidden="true"><img src="../img/logo-trim.webp" alt="" width="813" height="749"></div>
-          <div class="m-stk s-trees" aria-hidden="true"><img src="../img/art-v2-soft.webp" alt="" width="900" height="1200"></div>
-          <span class="m-label l-zine" aria-hidden="true">Mini zine</span>
-          <span class="m-label l-photo" aria-hidden="true">Foto de atardecer 4x6</span>
-          <span class="m-label l-stk" aria-hidden="true">Tres stickers de 2 pulgadas</span>
-          <span class="m-tag" aria-hidden="true">Maqueta</span>
-        </div>
+      <img class="mail-photo" src="../img/snail-mail-envelope.webp" alt="Un sobre de papel kraft con el mini zine Electric Palms Monthly, una postal de caimanes bailando con audífonos y un marcapáginas de Electric Palms" width="900" height="1071">
     <ul class="envelope">
       <li style="--accent: var(--pink)">Electric Palms Monthly<span>Nuestro mini zine de 8 páginas inspirado en Sarasota.</span><span>Extra: lo más destacado de los próximos eventos en tu zona.</span></li>
       <li style="--accent: var(--yellow)">Stickers personalizados<span>Diseñados por nosotros o por un artista invitado.</span></li>
-      <li style="--accent: var(--sky)">Fotografía premium de 4x6 de un atardecer en Sarasota</li>
-      <li style="--accent: var(--teal)">¡Un regalo sorpresa!<span>Cada mes llega con algo sorpresa: puede ser una postal o una mini lámina, un parche bordado, un botón o pin, tatuajes temporales, ¡o algo más!</span></li>
+      <li style="--accent: var(--sky)">Lámina 4x6 de un artista local o fotografía de un atardecer en Sarasota</li>
+      <li style="--accent: var(--teal)">¡Un regalo sorpresa!<span>Como botones, arte en miniatura, tatuajes temporales o parches bordados.</span></li>
     </ul>
     </div>
-    <div class="plans">
+    <div class="plans" id="plans">
+      <div class="plan" style="--accent: var(--sky)">
+        <h3>Fan Mail</h3>
+        <p class="price">$5 <small>al mes</small></p>
+        <p>Solo <i>Electric Palms Monthly</i> y los próximos eventos de tu zona, en tu buzón cada mes. Sin stickers, láminas ni regalos extra.</p>
+        <p><a class="btn" href="https://buy.stripe.com/dRm00k2B60GO39fdeR9ws01">Suscríbete por $5 al mes</a></p>
+      </div>
       <div class="plan" style="--accent: var(--teal)">
-        <h3>Snail mail</h3>
+        <h3>Standard Delivery</h3>
         <p class="price">$15 <small>al mes</small></p>
         <p>Todo lo anterior, en tu buzón cada mes.</p>
+        <p><a class="btn btn-primary" href="https://buy.stripe.com/7sYbJ28Zu9dkh05b6J9ws00">Suscríbete por $15 al mes</a></p>
+        <p class="muted">¿Solo quieres probarlo? <a href="https://buy.stripe.com/00w9AUcbGexEeRX0s59ws02">Pide una Special Delivery por $20.</a></p>
       </div>
       <div class="plan" style="--accent: var(--pink)">
         <h3>Agrega Electric Arts Quarterly</h3>
         <p class="price">+$20 <small>por trimestre</small></p>
         <p>Los suscriptores premium también reciben <i>Electric Arts Quarterly</i>, un zine de lujo de media página que trae un regalo especial: jabones o velas artesanales, mini impresiones 3D únicas y más.</p>
-        <p class="muted">Se cobra una vez por trimestre, en marzo, junio, septiembre y diciembre.</p>
+        <p class="muted">Agrégalo cuando quieras. Las cajas se envían en marzo, junio, septiembre y diciembre, y solo se cobra cuando se envía una.</p>
+        <p><a class="btn" href="https://buy.stripe.com/bJe8wQ0sY4X41170s59ws03">Agrega Electric Arts Quarterly</a></p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="gift" style="padding-top:0">
+  <div class="wrap split" style="align-items:start">
+    <div class="copy">
+      <p class="eyebrow">Regala snail mail</p>
+      <h2>Un año de cartas, envuelto para Navidad.</h2>
+    </div>
+    <div class="plan" style="--accent: var(--yellow)">
+      <h3>A Year of Snail Mail</h3>
+      <p class="price">$120 <small>pago único</small></p>
+      <p>Todo lo de una suscripción Standard Delivery, cada mes durante doce meses, enviado directo a alguien que quieres. Se paga una sola vez, sin renovación. Al pagar, agrega su dirección postal y una nota para esa persona.</p>
+      <p><a class="btn btn-primary" href="https://buy.stripe.com/bJe8wQcbGaho25b3Eh9ws04">Regala un año de snail mail</a></p>
     </div>
   </div>
 </section>
@@ -394,13 +415,12 @@ section.band.sp-hero + section.band, section.band + section.band.sp-next { paddi
 <section class="band tint">
   <div class="wrap split" style="align-items:start">
     <div class="copy">
-      <p class="eyebrow">Únete a la lista de espera</p>
-      <h2>Sé de los primeros en recibir snail mail.</h2>
-      <p class="lead">Las suscripciones abren muy pronto. Déjanos tu nombre y correo electrónico para recibir novedades.</p>
+      <p class="eyebrow">Cómo funciona</p>
+      <h2>Correo de verdad, sin complicaciones.</h2>
     </div>
-    <div class="gform" id="signup" style="--h: 1030px; --hp: 1240px">
-      <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeXbAjpZUbPkOPQr4JNQ40Ydco9G6fe39qIPnhhdrVJA5d2jA/viewform?embedded=true" title="Formulario de la lista de espera del snail mail" loading="lazy">Cargando el formulario…</iframe>
-      <p class="form-note">Solo te escribiremos sobre el snail mail y nunca compartiremos tus datos. ¿No ves el formulario? Puedes <a href="https://docs.google.com/forms/d/e/1FAIpQLSeXbAjpZUbPkOPQr4JNQ40Ydco9G6fe39qIPnhhdrVJA5d2jA/viewform" target="_blank" rel="noopener">abrirlo en una pestaña nueva</a>.</p>
+    <div class="copy">
+      <p>El pago es seguro a través de Stripe. Se cobra a tu tarjeta una vez al mes y puedes cancelar cuando quieras desde el enlace en tu correo de recibo.</p>
+      <p>¿Preguntas? Llama al <a href="tel:+19414449434">941.444.9434</a> o escribe a electricpalmsevents@gmail.com.</p>
     </div>
   </div>
 </section>
@@ -411,7 +431,7 @@ section.band.sp-hero + section.band, section.band + section.band.sp-next { paddi
     <a class="brand" href="index.html"><img src="../img/logo-simple.webp" alt="" width="42" height="42">Electric Palms Events</a>
     <nav aria-label="Pie de página"><a href="index.html">Inicio</a><a href="about.html">Nosotros</a><a href="events.html">Servicios</a><a href="creatives.html">Convocatoria creativa</a><a href="snail-mail.html">Snail mail</a></nav>
     <nav class="lang-switch lang-foot" aria-label="Language / Idioma"><a href="../snail-mail.html" hreflang="en" lang="en"><abbr title="English">EN</abbr></a><a href="../es/snail-mail.html" hreflang="es" lang="es" aria-current="true"><abbr title="Español">ES</abbr></a><a href="../pt/snail-mail.html" hreflang="pt-BR" lang="pt-BR"><abbr title="Português">PT</abbr></a></nav>
-    <small><a href="tel:+19414449434">941.444.9434</a> · electricpalmsevents@gmail.com · Sarasota, Florida · © 2026</small>
+    <small><a href="tel:+19414449434">941.444.9434</a> · electricpalmsevents@gmail.com · Sarasota, Florida · © 2026 · <a href="terms.html">Términos y privacidad</a></small>
   </div>
   <div class="wrap foot-quote">
     <figure aria-label="Cita">
