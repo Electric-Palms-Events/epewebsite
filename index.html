@@ -31,6 +31,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Krona+One&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
+/* Snail Mail page: dancing gator in the What's included box */
+.callout-gator { float: right; width: clamp(96px, 18vw, 200px); height: auto; margin: 0 0 12px clamp(12px, 3vw, 32px); }
+.mail-callout::after { content: ""; display: block; clear: both; }
+@media (max-width: 700px) { .mail-callout .inside { clear: both; } .callout-gator { width: 104px; } }
+/* Snail Mail hero: How it works under the buttons */
+.hero-how { margin-top: clamp(20px, 3vw, 28px); max-width: 62ch; }
+.hero-how p { margin: 0 0 10px; }
+/* Snail Mail page: Standard Delivery shown open above the other plans */
+.plan-std { margin: 8px 0 28px; max-width: 860px; }
 /* Home: gift section as a classic gift box (red box, green ribbon cross, bow on top; decorative only) */
 .gift-box { --rib: 30px; --pad: clamp(36px, 7vw, 64px); position: relative; max-width: 900px; margin-top: 64px; border-radius: 6px;
   box-shadow: 0 3px 14px rgba(43,33,94,.16); padding: var(--pad); background: #C8102E; }
@@ -239,7 +248,7 @@ footer small { font-size: .82rem; color: var(--ink2); }
 footer small a { color: var(--ink2); }
 
 /* Snail Mail */
-.mail-hero { background: linear-gradient(135deg, #FFF7D6, var(--bg2)); }
+.mail-hero { background: linear-gradient(135deg, #D3EDC5, var(--bg2)); }
 .envelope { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; padding: 0; margin: 0; }
 .envelope li { list-style: none; background: #fff; border-radius: 14px; padding: 18px 14px; text-align: center; display: grid; gap: 8px; border: 1px solid var(--line); border-top: 6px solid var(--accent); font-weight: 700; font-size: .92rem; }
 .envelope li span { font-weight: 500; font-size: .82rem; color: var(--ink2); }

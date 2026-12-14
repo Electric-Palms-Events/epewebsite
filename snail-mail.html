@@ -13,6 +13,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Krona+One&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
+/* Snail Mail page: dancing gator in the What's included box */
+.callout-gator { float: right; width: clamp(96px, 18vw, 200px); height: auto; margin: 0 0 12px clamp(12px, 3vw, 32px); }
+.mail-callout::after { content: ""; display: block; clear: both; }
+@media (max-width: 700px) { .mail-callout .inside { clear: both; } .callout-gator { width: 104px; } }
+/* Snail Mail hero: How it works under the buttons */
+.hero-how { margin-top: clamp(20px, 3vw, 28px); max-width: 62ch; }
+.hero-how p { margin: 0 0 10px; }
+/* Snail Mail page: Standard Delivery shown open above the other plans */
+.plan-std { margin: 8px 0 28px; max-width: 860px; }
 /* Home: gift section as a classic gift box (red box, green ribbon cross, bow on top; decorative only) */
 .gift-box { --rib: 30px; --pad: clamp(36px, 7vw, 64px); position: relative; max-width: 900px; margin-top: 64px; border-radius: 6px;
   box-shadow: 0 3px 14px rgba(43,33,94,.16); padding: var(--pad); background: #C8102E; }
@@ -221,7 +230,7 @@ footer small { font-size: .82rem; color: var(--ink2); }
 footer small a { color: var(--ink2); }
 
 /* Snail Mail */
-.mail-hero { background: linear-gradient(135deg, #FFF7D6, var(--bg2)); }
+.mail-hero { background: linear-gradient(135deg, #D3EDC5, var(--bg2)); }
 .envelope { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; padding: 0; margin: 0; }
 .envelope li { list-style: none; background: #fff; border-radius: 14px; padding: 18px 14px; text-align: center; display: grid; gap: 8px; border: 1px solid var(--line); border-top: 6px solid var(--accent); font-weight: 700; font-size: .92rem; }
 .envelope li span { font-weight: 500; font-size: .82rem; color: var(--ink2); }
@@ -400,6 +409,11 @@ section.band.sp-hero + section.band, section.band + section.band.sp-next { paddi
       <p class="lead">Remember that feeling of getting a letter from someone you love in the mail? Subscribe to our mini zine <i>Electric Palms Monthly</i> for a regular dose of mindfulness.</p>
       <p class="lead">We'll deliver a curated set of activities, local art, and surprise bonus items to your mailbox once a month.</p>
       <div class="cta-row"><a class="btn btn-primary" href="#plans">Subscribe now!</a><a class="btn" href="https://buy.stripe.com/00w9AUcbGexEeRX0s59ws02">Try one month</a><a class="btn" href="#gift">Gift a year of Snail Mail!</a></div>
+      <div class="hero-how">
+        <p>Electric Palms isn&#39;t on social media, so Snail Mail is how we keep in touch.</p>
+        <p>Checkout is safe and secure through Stripe. Your card is charged once a month, and you can cancel anytime from the link in your receipt email.</p>
+        <p>Questions? Call <a href="tel:+19414449434">941.444.9434</a> or email electricpalmsevents@gmail.com.</p>
+      </div>
     </div>
     <figure class="hero-art mail-hero-art">
       <img src="img/snail-mail-envelope.webp" alt="A kraft envelope holding the Electric Palms Monthly mini zine, a postcard of alligators dancing with headphones, and an Electric Palms bookmark" width="900" height="1071">
@@ -409,7 +423,8 @@ section.band.sp-hero + section.band, section.band + section.band.sp-next { paddi
 
 <section class="band" style="padding-top: clamp(48px, 7vw, 88px)">
   <div class="wrap">
-    <div class="mail-callout" id="plans">
+    <div class="mail-callout">
+    <img class="callout-gator" src="img/gator-dance.webp" alt="The Electric Palms alligator dancing in pink headphones" width="472" height="700" loading="lazy">
     <div class="head"><h2>What&#39;s included in Standard Delivery:</h2></div>
     <div class="inside inside-list">
     <ul class="envelope">
@@ -419,9 +434,19 @@ section.band.sp-hero + section.band, section.band + section.band.sp-next { paddi
       <li style="--accent: var(--teal)">One surprise bonus!<span>Like buttons, miniature art, temporary tattoos or embroidered patches.</span></li>
     </ul>
     </div>
-    <div class="callout-buy"><p><a class="btn btn-primary" href="https://buy.stripe.com/7sYbJ28Zu9dkh05b6J9ws00">Subscribe for $15 a month</a></p></div>
     </div>
-    <h2 class="acc-title">Subscription Options</h2>
+  </div>
+</section>
+
+
+<section class="band" id="plans">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Pricing</p><h2 class="acc-title">Subscription Options</h2></div>
+      <div class="plan plan-std" style="--accent: var(--purple)">
+        <h3>Standard Delivery</h3><p class="price">$15 <small>a month</small></p>
+        <p>Everything listed in What&#39;s included, in your mailbox every month.</p>
+        <p><a class="btn btn-primary" href="https://buy.stripe.com/7sYbJ28Zu9dkh05b6J9ws00">Subscribe for $15 a month</a></p>
+      </div>
     <div class="plans acc">
       <details class="plan" style="--accent: var(--sky)">
         <summary><h3>Fan Mail</h3><p class="price">$5 <small>a month</small></p></summary>
@@ -449,28 +474,21 @@ section.band.sp-hero + section.band, section.band + section.band.sp-next { paddi
   </div>
 </section>
 
-<section class="band" id="gift" style="padding-top:0">
-  <div class="wrap gift-col">
-    <p class="eyebrow">Give Snail Mail</p>
-    <h2>Give the gift of Snail Mail for Christmas!</h2>
-    <div class="plan" style="--accent: var(--yellow)">
-      <h3>A Year of Snail Mail</h3>
-      <p class="price">$120 <small>one time</small></p>
-      <p>Everything in a Standard Delivery subscription, every month for twelve months, sent straight to someone you love. Paid once, with no renewal. At checkout, add their mailing address and a note for them. We&#39;ll send you a card to print at home for under the tree.</p>
-      <p><a class="btn btn-primary" href="https://buy.stripe.com/bJe8wQcbGaho25b3Eh9ws04">Give a year of Snail Mail</a></p>
-    </div>
-  </div>
-</section>
-
-<section class="band tint">
-  <div class="wrap split" style="align-items:start">
-    <div class="copy">
-      <p class="eyebrow">How it works</p>
-      <h2>Real mail, no fuss.</h2>
-    </div>
-    <div class="copy">
-      <p>Checkout is safe and secure through Stripe. Your card is charged once a month, and you can cancel anytime from the link in your receipt email.</p>
-      <p>Questions? Call <a href="tel:+19414449434">941.444.9434</a> or email electricpalmsevents@gmail.com.</p>
+<section class="band" id="gift">
+  <div class="wrap">
+    <div class="gift-box">
+      <span class="gift-ribbon" aria-hidden="true"></span>
+      <svg class="gift-bow" aria-hidden="true" viewBox="0 0 160 110" width="150" height="103"><g stroke="#2E6B1A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M73 62 L52 104 L62 99 L68 108 L84 66 Z" fill="#5DAE38"/><path d="M87 62 L108 104 L98 99 L92 108 L76 66 Z" fill="#5DAE38"/><path d="M80 52 C66 22 30 6 16 22 C4 36 18 60 44 62 C58 63 70 60 80 56 Z" fill="#6CBE45"/><path d="M80 52 C94 22 130 6 144 22 C156 36 142 60 116 62 C102 63 90 60 80 56 Z" fill="#6CBE45"/><path d="M78 53 C64 36 40 28 28 34" fill="none" stroke="#2E6B1A" stroke-width="2.5"/><path d="M82 53 C96 36 120 28 132 34" fill="none" stroke="#2E6B1A" stroke-width="2.5"/><rect x="69" y="43" width="22" height="24" rx="7" fill="#4E9A33"/></g></svg>
+      <div class="gift-in gift-col">
+      <p class="eyebrow">Give Snail Mail</p>
+      <h2>Give the gift of Snail Mail for Christmas!</h2>
+      <div class="plan" style="--accent: var(--yellow)">
+        <h3>A Year of Snail Mail</h3>
+        <p class="price">$120 <small>one time</small></p>
+        <p>Everything in a Standard Delivery subscription, every month for twelve months, sent straight to someone you love. Paid once, with no renewal. At checkout, add their mailing address and a note for them. We&#39;ll send you a card to print at home for under the tree.</p>
+        <p><a class="btn btn-primary" href="https://buy.stripe.com/bJe8wQcbGaho25b3Eh9ws04">Give a year of Snail Mail</a></p>
+      </div>
+      </div>
     </div>
   </div>
 </section>
