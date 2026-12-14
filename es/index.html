@@ -31,6 +31,25 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Krona+One&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
+/* Home: gift section as a classic gift box (red box, green ribbon cross, bow on top; decorative only) */
+.gift-box { --rib: 30px; --pad: clamp(36px, 7vw, 64px); position: relative; max-width: 900px; margin-top: 64px; border-radius: 6px;
+  box-shadow: 0 3px 14px rgba(43,33,94,.16); padding: var(--pad); background: #C8102E; }
+.gift-box::before, .gift-ribbon { content: ""; position: absolute; background: #6CBE45; border: 2px solid #2E6B1A; z-index: 1; }
+.gift-box::before { left: 0; right: 0; top: 50%; height: var(--rib); transform: translateY(-50%); border-inline: 0; }
+.gift-ribbon { top: 0; bottom: 0; left: 50%; width: var(--rib); transform: translateX(-50%); border-block: 0; }
+.gift-bow { position: absolute; top: -58px; left: 50%; transform: translateX(-50%); width: 150px; height: auto; z-index: 3; overflow: visible; }
+.gift-in { position: relative; z-index: 2; background: #fff; border-radius: 4px; padding: clamp(22px, 4vw, 40px); }
+.gift-in .plan { border-top-color: #C8102E; }
+/* Home: Snail Mail blurb drawn as an airmail envelope (one box, decorative stripes) */
+.mail-env { max-width: 860px; padding: 10px; border-radius: 8px; box-shadow: 0 2px 10px rgba(43,33,94,.12);
+  background: repeating-linear-gradient(-45deg, #F27AAA 0 16px, #fff 16px 26px, #51C9F1 26px 42px, #fff 42px 52px); }
+.mail-env-in { position: relative; background: #fff; border-radius: 3px; padding: clamp(24px, 4vw, 44px); padding-right: clamp(24px, 4vw, 44px); display: grid; gap: 16px; }
+.mail-env-in h2 { margin: 0; padding-right: 96px; }
+.mail-env-in .lead { margin: 0; max-width: 60ch; }
+.mail-env-in .cta-row { margin-top: 4px; }
+@media (min-width: 701px) { .mail-env-in .lead { padding-right: 110px; max-width: calc(60ch + 110px); } }
+.mail-stamp { position: absolute; top: clamp(16px, 3vw, 28px); right: clamp(16px, 3vw, 28px); width: 72px; height: 84px; object-fit: contain;
+  padding: 8px; background: #EBE9F3; border: 3px dotted #56479D; transform: rotate(4deg); }
 /* Language switcher: plain text links, current language underlined */
 .lang-switch { display: flex; gap: 4px; align-items: center; font-weight: 600; font-size: .95rem; }
 .lang-switch a { padding: 8px 6px; min-height: 44px; display: inline-flex; align-items: center; color: var(--ink); text-decoration: none; }
@@ -398,6 +417,7 @@ section.band.sp-hero + section.band, section.band + section.band.sp-next { paddi
     <div class="hero-copy hero-full">
       <h1>Electric Palms ayuda a Sarasota a celebrar.</h1>
       <p class="lead">Queremos sacarte del teléfono y traerte al momento. Déjanos ayudarte a estar aquí y ahora: Be Here Now.</p>
+      <p class="lead"><b>Nuestra misión</b> es crear y elevar la comunidad en Sarasota. Nos asociamos con organizaciones de impacto para crear eventos y espacios de conexión significativa, con actividades a la medida. Ya sea hacer manualidades, bailar o algo nuevo, Electric Palms está aquí para ti.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="about.html">Conoce Electric Palms</a>
         <a class="btn btn-yellow" href="snail-mail.html">Suscríbete al Snail Mail</a>
@@ -408,15 +428,15 @@ section.band.sp-hero + section.band, section.band + section.band.sp-next { paddi
   </div>
 </section>
 
-<section class="band home-gift">
-  <div class="wrap gift-col">
-    <p class="eyebrow">Regala Snail Mail</p>
-    <h2>¡Regala Snail Mail esta Navidad!</h2>
-    <div class="plan" style="--accent: var(--yellow)">
-      <h3>A Year of Snail Mail</h3>
-      <p class="price">$120 <small>pago único</small></p>
-      <p>Todo lo de una suscripción Standard Delivery, cada mes durante doce meses, enviado directo a alguien que quieres. Se paga una sola vez, sin renovación. Al pagar, agrega su dirección postal y una nota para esa persona. Te enviaremos una tarjeta para imprimir en casa y poner bajo el árbol.</p>
-      <p><a class="btn btn-primary" href="https://buy.stripe.com/bJe8wQcbGaho25b3Eh9ws04">Regala un año de Snail Mail</a></p>
+<section class="band home-mail">
+  <div class="wrap">
+    <div class="mail-env">
+      <div class="mail-env-in">
+        <img class="mail-stamp" src="../img/logo-simple.webp" alt="" width="64" height="64">
+        <h2>Mantente en contacto: Snail Mail</h2>
+        <p class="lead">Electric Palms no está en redes sociales, así que Snail Mail (cartas por correo) es nuestra forma de mantenernos en contacto. Suscríbete para recibir nuestro mini zine una vez al mes, junto con una selección de eventos cerca de ti.</p>
+        <div class="cta-row"><a class="btn btn-yellow" href="snail-mail.html">Conoce Snail Mail</a></div>
+      </div>
     </div>
   </div>
 </section>
@@ -427,6 +447,25 @@ section.band.sp-hero + section.band, section.band + section.band.sp-next { paddi
     <h2>¿Eres artista, artesano, músico o algo más de aquí?</h2>
     <p>A Electric Palms le emociona conectar con creativos locales para presentar su arte en nuestro zine, colaborar en eventos y mucho más. Si te presentas o creas cosas en Sarasota, nos encantaría saber de ti.</p>
     <a class="btn btn-yellow" href="creatives.html">Colabora con nosotros</a>
+  </div>
+</section>
+
+<section class="band home-gift">
+  <div class="wrap">
+    <div class="gift-box">
+      <span class="gift-ribbon" aria-hidden="true"></span>
+      <svg class="gift-bow" aria-hidden="true" viewBox="0 0 160 110" width="150" height="103"><g stroke="#2E6B1A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M73 62 L52 104 L62 99 L68 108 L84 66 Z" fill="#5DAE38"/><path d="M87 62 L108 104 L98 99 L92 108 L76 66 Z" fill="#5DAE38"/><path d="M80 52 C66 22 30 6 16 22 C4 36 18 60 44 62 C58 63 70 60 80 56 Z" fill="#6CBE45"/><path d="M80 52 C94 22 130 6 144 22 C156 36 142 60 116 62 C102 63 90 60 80 56 Z" fill="#6CBE45"/><path d="M78 53 C64 36 40 28 28 34" fill="none" stroke="#2E6B1A" stroke-width="2.5"/><path d="M82 53 C96 36 120 28 132 34" fill="none" stroke="#2E6B1A" stroke-width="2.5"/><rect x="69" y="43" width="22" height="24" rx="7" fill="#4E9A33"/></g></svg>
+      <div class="gift-in gift-col">
+      <p class="eyebrow">Regala Snail Mail</p>
+      <h2>¡Regala Snail Mail esta Navidad!</h2>
+      <div class="plan" style="--accent: var(--yellow)">
+        <h3>A Year of Snail Mail</h3>
+        <p class="price">$120 <small>pago único</small></p>
+        <p>Todo lo de una suscripción Standard Delivery, cada mes durante doce meses, enviado directo a alguien que quieres. Se paga una sola vez, sin renovación. Al pagar, agrega su dirección postal y una nota para esa persona. Te enviaremos una tarjeta para imprimir en casa y poner bajo el árbol.</p>
+        <p><a class="btn btn-primary" href="https://buy.stripe.com/bJe8wQcbGaho25b3Eh9ws04">Regala un año de Snail Mail</a></p>
+      </div>
+      </div>
+    </div>
   </div>
 </section>
 
