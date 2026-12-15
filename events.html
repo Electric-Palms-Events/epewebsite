@@ -13,6 +13,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Krona+One&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
+/* FAQ accordions: plain rows, question as the row title */
+.faq .plan { border-top: 1px solid var(--line); }
+.faq summary h3 { font-size: 1.1rem; }
 /* Snail Mail page: dancing gator in the What's included box */
 .callout-gator { float: right; width: clamp(96px, 18vw, 200px); height: auto; margin: 0 0 12px clamp(12px, 3vw, 32px); }
 .mail-callout::after { content: ""; display: block; clear: both; }
@@ -396,7 +399,7 @@ section.band.sp-hero + section.band, section.band + section.band.sp-next { paddi
   <div class="wrap">
     <a class="brand" href="index.html"><img src="img/logo-simple.webp" alt="" width="42" height="42">Electric Palms Events</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-    <ul id="menu"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="events.html" aria-current="page">Services</a></li><li><a href="creatives.html">Call for Creatives</a></li><li><a href="snail-mail.html">Snail Mail</a></li><li class="menu-lang"><nav class="lang-switch" aria-label="Language / Idioma"><a href="events.html" hreflang="en" lang="en" aria-current="true"><abbr title="English">EN</abbr></a><a href="es/events.html" hreflang="es" lang="es"><abbr title="Español">ES</abbr></a><a href="pt/events.html" hreflang="pt-BR" lang="pt-BR"><abbr title="Português">PT</abbr></a></nav></li></ul>
+    <ul id="menu"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="events.html" aria-current="page">Services</a></li><li><a href="creatives.html">Call for Creatives</a></li><li><a href="snail-mail.html">Snail Mail</a></li><li><a href="faq.html">FAQ</a></li><li class="menu-lang"><nav class="lang-switch" aria-label="Language / Idioma"><a href="events.html" hreflang="en" lang="en" aria-current="true"><abbr title="English">EN</abbr></a><a href="es/events.html" hreflang="es" lang="es"><abbr title="Español">ES</abbr></a><a href="pt/events.html" hreflang="pt-BR" lang="pt-BR"><abbr title="Português">PT</abbr></a></nav></li></ul>
     <nav class="lang-switch" aria-label="Language / Idioma"><a href="events.html" hreflang="en" lang="en" aria-current="true"><abbr title="English">EN</abbr></a><a href="es/events.html" hreflang="es" lang="es"><abbr title="Español">ES</abbr></a><a href="pt/events.html" hreflang="pt-BR" lang="pt-BR"><abbr title="Português">PT</abbr></a></nav>
   </div>
 </header>
@@ -452,7 +455,7 @@ section.band.sp-hero + section.band, section.band + section.band.sp-next { paddi
 <footer class="band">
   <div class="wrap">
     <a class="brand" href="index.html"><img src="img/logo-simple.webp" alt="" width="42" height="42">Electric Palms Events</a>
-    <nav aria-label="Footer"><a href="index.html">Home</a><a href="about.html">About</a><a href="events.html">Services</a><a href="creatives.html">Call for Creatives</a><a href="snail-mail.html">Snail Mail</a></nav>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="about.html">About</a><a href="events.html">Services</a><a href="creatives.html">Call for Creatives</a><a href="snail-mail.html">Snail Mail</a><a href="faq.html">FAQ</a></nav>
     <nav class="lang-switch lang-foot" aria-label="Language / Idioma"><a href="events.html" hreflang="en" lang="en" aria-current="true"><abbr title="English">EN</abbr></a><a href="es/events.html" hreflang="es" lang="es"><abbr title="Español">ES</abbr></a><a href="pt/events.html" hreflang="pt-BR" lang="pt-BR"><abbr title="Português">PT</abbr></a></nav>
     <small><a href="tel:+19414449434">941.444.9434</a> · electricpalmsevents@gmail.com · Sarasota, FL · © 2026 · <a href="terms.html">Terms &amp; Privacy</a></small>
   </div>

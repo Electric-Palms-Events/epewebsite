@@ -31,6 +31,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Krona+One&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
+/* FAQ accordions: plain rows, question as the row title */
+.faq .plan { border-top: 1px solid var(--line); }
+.faq summary h3 { font-size: 1.1rem; }
 /* Snail Mail page: dancing gator in the What's included box */
 .callout-gator { float: right; width: clamp(96px, 18vw, 200px); height: auto; margin: 0 0 12px clamp(12px, 3vw, 32px); }
 .mail-callout::after { content: ""; display: block; clear: both; }
@@ -414,7 +417,7 @@ section.band.sp-hero + section.band, section.band + section.band.sp-next { paddi
   <div class="wrap">
     <a class="brand" href="index.html"><img src="../img/logo-simple.webp" alt="" width="42" height="42">Electric Palms Events</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
-    <ul id="menu"><li><a href="index.html" aria-current="page">Inicio</a></li><li><a href="about.html">Nosotros</a></li><li><a href="events.html">Servicios</a></li><li><a href="creatives.html">Convocatoria creativa</a></li><li><a href="snail-mail.html">Snail Mail</a></li><li class="menu-lang"><nav class="lang-switch" aria-label="Language / Idioma"><a href="../index.html" hreflang="en" lang="en"><abbr title="English">EN</abbr></a><a href="../es/index.html" hreflang="es" lang="es" aria-current="true"><abbr title="Español">ES</abbr></a><a href="../pt/index.html" hreflang="pt-BR" lang="pt-BR"><abbr title="Português">PT</abbr></a></nav></li></ul>
+    <ul id="menu"><li><a href="index.html" aria-current="page">Inicio</a></li><li><a href="about.html">Nosotros</a></li><li><a href="events.html">Servicios</a></li><li><a href="creatives.html">Convocatoria creativa</a></li><li><a href="snail-mail.html">Snail Mail</a></li><li><a href="faq.html">Preguntas</a></li><li class="menu-lang"><nav class="lang-switch" aria-label="Language / Idioma"><a href="../index.html" hreflang="en" lang="en"><abbr title="English">EN</abbr></a><a href="../es/index.html" hreflang="es" lang="es" aria-current="true"><abbr title="Español">ES</abbr></a><a href="../pt/index.html" hreflang="pt-BR" lang="pt-BR"><abbr title="Português">PT</abbr></a></nav></li></ul>
     <nav class="lang-switch" aria-label="Language / Idioma"><a href="../index.html" hreflang="en" lang="en"><abbr title="English">EN</abbr></a><a href="../es/index.html" hreflang="es" lang="es" aria-current="true"><abbr title="Español">ES</abbr></a><a href="../pt/index.html" hreflang="pt-BR" lang="pt-BR"><abbr title="Português">PT</abbr></a></nav>
   </div>
 </header>
@@ -443,7 +446,7 @@ section.band.sp-hero + section.band, section.band + section.band.sp-next { paddi
       <div class="mail-env-in">
         <img class="mail-stamp" src="../img/logo-simple.webp" alt="" width="64" height="64">
         <h2>Mantente en contacto: Snail Mail</h2>
-        <p class="lead">Electric Palms no está en redes sociales, así que Snail Mail (cartas por correo) es nuestra forma de mantenernos en contacto. Suscríbete para recibir nuestro mini zine una vez al mes, junto con una selección de eventos cerca de ti.</p>
+        <p class="lead">Electric Palms no está en redes sociales, así que Snail Mail (cartas por correo) es nuestra forma de mantenernos en contacto. Suscríbete para recibir nuestra mini revista una vez al mes, junto con una selección de eventos cerca de ti.</p>
         <div class="cta-row"><a class="btn btn-yellow" href="snail-mail.html">Conoce Snail Mail</a></div>
       </div>
     </div>
@@ -454,7 +457,7 @@ section.band.sp-hero + section.band, section.band + section.band.sp-next { paddi
   <div class="wrap callout">
     <p class="eyebrow">Creativos de Sarasota</p>
     <h2>¿Eres artista, artesano, músico o algo más de aquí?</h2>
-    <p>A Electric Palms le emociona conectar con creativos locales para presentar su arte en nuestro zine, colaborar en eventos y mucho más. Si te presentas o creas cosas en Sarasota, nos encantaría saber de ti.</p>
+    <p>A Electric Palms le emociona conectar con creativos locales para presentar su arte en nuestra mini revista, colaborar en eventos y mucho más. Si te presentas o creas cosas en Sarasota, nos encantaría saber de ti.</p>
     <a class="btn btn-yellow" href="creatives.html">Colabora con nosotros</a>
   </div>
 </section>
@@ -494,7 +497,7 @@ section.band.sp-hero + section.band, section.band + section.band.sp-next { paddi
 <footer class="band">
   <div class="wrap">
     <a class="brand" href="index.html"><img src="../img/logo-simple.webp" alt="" width="42" height="42">Electric Palms Events</a>
-    <nav aria-label="Pie de página"><a href="index.html">Inicio</a><a href="about.html">Nosotros</a><a href="events.html">Servicios</a><a href="creatives.html">Convocatoria creativa</a><a href="snail-mail.html">Snail Mail</a></nav>
+    <nav aria-label="Pie de página"><a href="index.html">Inicio</a><a href="about.html">Nosotros</a><a href="events.html">Servicios</a><a href="creatives.html">Convocatoria creativa</a><a href="snail-mail.html">Snail Mail</a><a href="faq.html">Preguntas</a></nav>
     <nav class="lang-switch lang-foot" aria-label="Language / Idioma"><a href="../index.html" hreflang="en" lang="en"><abbr title="English">EN</abbr></a><a href="../es/index.html" hreflang="es" lang="es" aria-current="true"><abbr title="Español">ES</abbr></a><a href="../pt/index.html" hreflang="pt-BR" lang="pt-BR"><abbr title="Português">PT</abbr></a></nav>
     <small><a href="tel:+19414449434">941.444.9434</a> · electricpalmsevents@gmail.com · Sarasota, Florida · © 2026 · <a href="terms.html">Términos y privacidad</a></small>
   </div>
