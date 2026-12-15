@@ -13,6 +13,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Krona+One&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
+/* FAQ page: heading + questions on the left, observing gators on the right (art goes between them on phones) */
+.faq-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr); grid-template-areas: "top art" "list art"; column-gap: clamp(24px, 5vw, 64px); row-gap: 28px; align-items: start; }
+.faq-top { grid-area: top; } .faq-list { grid-area: list; } .faq-art { grid-area: art; width: min(100%, 320px); justify-self: center; margin: 0; position: sticky; top: 96px; }
+.faq-top h1 { font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.05; margin: 0; }
+@media (max-width: 760px) { .faq-grid { grid-template-columns: 1fr; grid-template-areas: "top" "art" "list"; } .faq-art { width: min(55%, 220px); position: static; } }
 /* FAQ accordions: plain rows, question as the row title */
 .faq .plan { border-top: 1px solid var(--line); }
 .faq summary h3 { font-size: 1.1rem; }
@@ -405,18 +410,18 @@ section.band.sp-hero + section.band, section.band + section.band.sp-next { paddi
 </header>
 <main>
 
-<section class="hero band">
-  <div class="wrap">
-    <div class="hero-copy hero-full">
+<section class="band faq-page">
+  <div class="wrap faq-grid">
+    <div class="hero-copy faq-top">
       <h1>Frequently asked questions</h1>
       <p class="lead">Can&#39;t find your answer? Call <a href="tel:+19414449434">941.444.9434</a> or email electricpalmsevents@gmail.com.</p>
     </div>
-  </div>
-</section>
-
-<section class="band" style="padding-top:0">
-  <div class="wrap">
+    <figure class="hero-art faq-art">
+      <img src="img/gators-observing.webp" alt="Two Electric Palms alligators hanging out, one in a beanie with arms crossed, one in pink headphones sitting on a box" width="537" height="800">
+    </figure>
+    <div class="faq-list">
     <div class="plans acc faq"><details class="plan" style="--accent: var(--line)"><summary><h3>What is Snail Mail, and when does it arrive?</h3></summary><div class="acc-body"><p>Snail Mail is our way of staying connected: Once a month, in your mailbox, you can get the mini zine <i>Electric Palms Monthly</i> and upcoming events near you. Upgrade your subscription to also receive bonus items like stickers and art prints. Letters arrive between the 1st and the 3rd of each month. Sign up by the 25th and your first letter arrives at the start of next month.</p></div></details><details class="plan" style="--accent: var(--line)"><summary><h3>Can I cancel anytime?</h3></summary><div class="acc-body"><p>Yes, keeping in mind shipping timelines. To avoid being charged for the next month, cancel before your renewal date, shown on your receipt. Use the link in any receipt email, or call or email us. You&#39;ll still get every letter you&#39;ve paid for.</p></div></details><details class="plan" style="--accent: var(--line)"><summary><h3>Do you ship outside the US?</h3></summary><div class="acc-body"><p>No, we mail only to addresses in the US. Since content is tailored to Sarasota and the surrounding area, out of state subscribers may need to complete additional verification to trigger their subscription.</p></div></details><details class="plan" style="--accent: var(--line)"><summary><h3>How does gifting a year work?</h3></summary><div class="acc-body"><p>A Year of Snail Mail is $120, paid once. Add their mailing address and a note at checkout, and they get a letter every month for twelve months. It doesn&#39;t renew. We&#39;ll send you a card to print at home for under the tree.</p></div></details><details class="plan" style="--accent: var(--line)"><summary><h3>Why aren&#39;t you on social media?</h3></summary><div class="acc-body"><p>Social media has its place, but it&#39;s not at Electric Palms. Our news comes by Snail Mail, our events happen in person, and the best way to reach us is a call to <a href="tel:+19414449434">941.444.9434</a> or an email to electricpalmsevents@gmail.com.</p></div></details><details class="plan" style="--accent: var(--line)"><summary><h3>How do I partner with Electric Palms for an event?</h3></summary><div class="acc-body"><p>Fill out the form on our <a href="events.html#work">Services page</a>, or call or email us. We partner with local businesses, schools, nonprofits and community groups, and we do private parties too.</p></div></details><details class="plan" style="--accent: var(--line)"><summary><h3>I&#39;m a local creative. How do I get featured?</h3></summary><div class="acc-body"><p>Reach out through our <a href="creatives.html">Call for Creatives page</a>. We feature local artists and writers in our zines and love to collaborate on events.</p></div></details></div>
+    </div>
   </div>
 </section>
 

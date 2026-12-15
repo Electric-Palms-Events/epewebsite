@@ -31,6 +31,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Krona+One&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
+/* FAQ page: heading + questions on the left, observing gators on the right (art goes between them on phones) */
+.faq-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr); grid-template-areas: "top art" "list art"; column-gap: clamp(24px, 5vw, 64px); row-gap: 28px; align-items: start; }
+.faq-top { grid-area: top; } .faq-list { grid-area: list; } .faq-art { grid-area: art; width: min(100%, 320px); justify-self: center; margin: 0; position: sticky; top: 96px; }
+.faq-top h1 { font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.05; margin: 0; }
+@media (max-width: 760px) { .faq-grid { grid-template-columns: 1fr; grid-template-areas: "top" "art" "list"; } .faq-art { width: min(55%, 220px); position: static; } }
 /* FAQ accordions: plain rows, question as the row title */
 .faq .plan { border-top: 1px solid var(--line); }
 .faq summary h3 { font-size: 1.1rem; }

@@ -13,6 +13,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Krona+One&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
+/* FAQ page: heading + questions on the left, observing gators on the right (art goes between them on phones) */
+.faq-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr); grid-template-areas: "top art" "list art"; column-gap: clamp(24px, 5vw, 64px); row-gap: 28px; align-items: start; }
+.faq-top { grid-area: top; } .faq-list { grid-area: list; } .faq-art { grid-area: art; width: min(100%, 320px); justify-self: center; margin: 0; position: sticky; top: 96px; }
+.faq-top h1 { font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.05; margin: 0; }
+@media (max-width: 760px) { .faq-grid { grid-template-columns: 1fr; grid-template-areas: "top" "art" "list"; } .faq-art { width: min(55%, 220px); position: static; } }
 /* FAQ accordions: plain rows, question as the row title */
 .faq .plan { border-top: 1px solid var(--line); }
 .faq summary h3 { font-size: 1.1rem; }
@@ -405,18 +410,18 @@ section.band.sp-hero + section.band, section.band + section.band.sp-next { paddi
 </header>
 <main>
 
-<section class="hero band">
-  <div class="wrap">
-    <div class="hero-copy hero-full">
+<section class="band faq-page">
+  <div class="wrap faq-grid">
+    <div class="hero-copy faq-top">
       <h1>Perguntas frequentes</h1>
       <p class="lead">Não encontrou sua resposta? Ligue para <a href="tel:+19414449434">941.444.9434</a> ou escreva para electricpalmsevents@gmail.com.</p>
     </div>
-  </div>
-</section>
-
-<section class="band" style="padding-top:0">
-  <div class="wrap">
+    <figure class="hero-art faq-art">
+      <img src="../img/gators-observing.webp" alt="Dois jacarés da Electric Palms de bobeira, um de gorro e braços cruzados, outro de fones cor-de-rosa sentado numa caixa" width="537" height="800">
+    </figure>
+    <div class="faq-list">
     <div class="plans acc faq"><details class="plan" style="--accent: var(--line)"><summary><h3>O que é o Snail Mail e quando ele chega?</h3></summary><div class="acc-body"><p>O Snail Mail (cartas pelo correio) é o nosso jeito de manter contato: uma vez por mês, na sua caixa de correio, você pode receber o mini zine <i>Electric Palms Monthly</i> e os próximos eventos perto de você. Faça upgrade da sua assinatura para receber também brindes como adesivos e prints de arte. As cartas chegam entre os dias 1 e 3 de cada mês. Assine até o dia 25 e sua primeira carta chega no início do mês seguinte.</p></div></details><details class="plan" style="--accent: var(--line)"><summary><h3>Posso cancelar quando quiser?</h3></summary><div class="acc-body"><p>Sim, levando em conta os prazos de envio. Para não ser cobrado pelo mês seguinte, cancele antes da sua data de renovação, que aparece no seu recibo. Use o link de qualquer e-mail de recibo, ou ligue ou mande um e-mail para nós. Você ainda recebe todas as cartas que pagou.</p></div></details><details class="plan" style="--accent: var(--line)"><summary><h3>Vocês enviam para fora dos Estados Unidos?</h3></summary><div class="acc-body"><p>Não, só enviamos para endereços nos Estados Unidos. Como o conteúdo é feito para Sarasota e região, assinantes de outros estados podem precisar passar por uma verificação adicional para ativar a assinatura.</p></div></details><details class="plan" style="--accent: var(--line)"><summary><h3>Como funciona dar um ano de presente?</h3></summary><div class="acc-body"><p>A Year of Snail Mail custa US$120, em um único pagamento. Adicione o endereço e um recado na hora de pagar, e a pessoa recebe uma carta por mês durante doze meses. Não renova. Vamos enviar para você um cartão para imprimir em casa e colocar embaixo da árvore.</p></div></details><details class="plan" style="--accent: var(--line)"><summary><h3>Por que vocês não estão nas redes sociais?</h3></summary><div class="acc-body"><p>As redes sociais têm o seu lugar, mas não na Electric Palms. Nossas novidades chegam pelo Snail Mail, nossos eventos acontecem ao vivo e a melhor forma de falar com a gente é ligar para <a href="tel:+19414449434">941.444.9434</a> ou mandar um e-mail para electricpalmsevents@gmail.com.</p></div></details><details class="plan" style="--accent: var(--line)"><summary><h3>Como faço uma parceria com a Electric Palms para um evento?</h3></summary><div class="acc-body"><p>Preencha o formulário da nossa <a href="events.html#work">página de Serviços</a>, ou ligue ou mande um e-mail. Fazemos parcerias com negócios locais, escolas, organizações sem fins lucrativos e grupos comunitários, e também fazemos festas particulares.</p></div></details><details class="plan" style="--accent: var(--line)"><summary><h3>Sou criativo local. Como posso aparecer em vocês?</h3></summary><div class="acc-body"><p>Fale com a gente pela nossa página <a href="creatives.html">Chamada para criativos</a>. Apresentamos artistas e escritores locais nos nossos zines e adoramos colaborar em eventos.</p></div></details></div>
+    </div>
   </div>
 </section>
 
