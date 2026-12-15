@@ -13,6 +13,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Krona+One&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
+/* FAQ page: heading + questions on the left, observing gators on the right (art goes between them on phones) */
+.faq-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr); grid-template-areas: "top art" "list art"; column-gap: clamp(24px, 5vw, 64px); row-gap: 28px; align-items: start; }
+.faq-top { grid-area: top; } .faq-list { grid-area: list; } .faq-art { grid-area: art; width: min(100%, 320px); justify-self: center; margin: 0; position: sticky; top: 96px; }
+.faq-top h1 { font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.05; margin: 0; }
+@media (max-width: 760px) { .faq-grid { grid-template-columns: 1fr; grid-template-areas: "top" "art" "list"; } .faq-art { width: min(55%, 220px); position: static; } }
+/* FAQ accordions: plain rows, question as the row title */
+.faq .plan { border-top: 1px solid var(--line); }
+.faq summary h3 { font-size: 1.1rem; }
 /* Snail Mail page: dancing gator in the What's included box */
 .callout-gator { float: right; width: clamp(96px, 18vw, 200px); height: auto; margin: 0 0 12px clamp(12px, 3vw, 32px); }
 .mail-callout::after { content: ""; display: block; clear: both; }
@@ -396,7 +404,7 @@ section.band.sp-hero + section.band, section.band + section.band.sp-next { paddi
   <div class="wrap">
     <a class="brand" href="index.html"><img src="img/logo-simple.webp" alt="" width="42" height="42">Electric Palms Events</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-    <ul id="menu"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="events.html">Services</a></li><li><a href="creatives.html">Call for Creatives</a></li><li><a href="snail-mail.html" aria-current="page">Snail Mail</a></li><li class="menu-lang"><nav class="lang-switch" aria-label="Language / Idioma"><a href="snail-mail.html" hreflang="en" lang="en" aria-current="true"><abbr title="English">EN</abbr></a><a href="es/snail-mail.html" hreflang="es" lang="es"><abbr title="Español">ES</abbr></a><a href="pt/snail-mail.html" hreflang="pt-BR" lang="pt-BR"><abbr title="Português">PT</abbr></a></nav></li></ul>
+    <ul id="menu"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="events.html">Services</a></li><li><a href="creatives.html">Call for Creatives</a></li><li><a href="snail-mail.html" aria-current="page">Snail Mail</a></li><li><a href="faq.html">FAQ</a></li><li class="menu-lang"><nav class="lang-switch" aria-label="Language / Idioma"><a href="snail-mail.html" hreflang="en" lang="en" aria-current="true"><abbr title="English">EN</abbr></a><a href="es/snail-mail.html" hreflang="es" lang="es"><abbr title="Español">ES</abbr></a><a href="pt/snail-mail.html" hreflang="pt-BR" lang="pt-BR"><abbr title="Português">PT</abbr></a></nav></li></ul>
     <nav class="lang-switch" aria-label="Language / Idioma"><a href="snail-mail.html" hreflang="en" lang="en" aria-current="true"><abbr title="English">EN</abbr></a><a href="es/snail-mail.html" hreflang="es" lang="es"><abbr title="Español">ES</abbr></a><a href="pt/snail-mail.html" hreflang="pt-BR" lang="pt-BR"><abbr title="Português">PT</abbr></a></nav>
   </div>
 </header>
@@ -428,7 +436,7 @@ section.band.sp-hero + section.band, section.band + section.band.sp-next { paddi
     <div class="head"><h2>What&#39;s included in Standard Delivery:</h2></div>
     <div class="inside inside-list">
     <ul class="envelope">
-      <li style="--accent: var(--pink)">Electric Palms Monthly<span>Our 8-page mini zine inspired by Sarasota.</span><span>Bonus: an area-specific highlight of upcoming events.</span></li>
+      <li style="--accent: var(--pink)">Electric Palms Monthly<span>Our 8-page mini zine inspired by Florida.</span><span>Bonus: an area-specific highlight of upcoming events.</span></li>
       <li style="--accent: var(--yellow)">Custom stickers<span>Designed in house or by a featured artist.</span></li>
       <li style="--accent: var(--sky)">4x6 artist print<span>A print by a local artist or a photograph of a Sarasota sunset.</span></li>
       <li style="--accent: var(--teal)">One surprise bonus!<span>Like buttons, miniature art, temporary tattoos or embroidered patches.</span></li>
@@ -493,11 +501,19 @@ section.band.sp-hero + section.band, section.band + section.band.sp-next { paddi
   </div>
 </section>
 
+<section class="band" id="faq">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">FAQ</p><h2 class="acc-title">Snail Mail questions</h2></div>
+    <div class="plans acc faq"><details class="plan" style="--accent: var(--line)"><summary><h3>What is Snail Mail, and when does it arrive?</h3></summary><div class="acc-body"><p>Snail Mail is our way of staying connected: Once a month, in your mailbox, you can get the mini zine <i>Electric Palms Monthly</i> and upcoming events near you. Upgrade your subscription to also receive bonus items like stickers and art prints. Letters arrive between the 1st and the 3rd of each month. Sign up by the 25th and your first letter arrives at the start of next month.</p></div></details><details class="plan" style="--accent: var(--line)"><summary><h3>Can I cancel anytime?</h3></summary><div class="acc-body"><p>Yes, keeping in mind shipping timelines. To avoid being charged for the next month, cancel before your renewal date, shown on your receipt. Use the link in any receipt email, or call or email us. You&#39;ll still get every letter you&#39;ve paid for.</p></div></details><details class="plan" style="--accent: var(--line)"><summary><h3>Do you ship outside the US?</h3></summary><div class="acc-body"><p>No, we mail only to addresses in the US. Since content is tailored to Sarasota and the surrounding area, out of state subscribers may need to complete additional verification to trigger their subscription.</p></div></details><details class="plan" style="--accent: var(--line)"><summary><h3>How does gifting a year work?</h3></summary><div class="acc-body"><p>A Year of Snail Mail is $120, paid once. Add their mailing address and a note at checkout, and they get a letter every month for twelve months. It doesn&#39;t renew. We&#39;ll send you a card to print at home for under the tree.</p></div></details></div>
+    <p class="muted" style="margin-top:20px">More questions? <a href="faq.html">See all FAQs</a>.</p>
+  </div>
+</section>
+
 </main>
 <footer class="band">
   <div class="wrap">
     <a class="brand" href="index.html"><img src="img/logo-simple.webp" alt="" width="42" height="42">Electric Palms Events</a>
-    <nav aria-label="Footer"><a href="index.html">Home</a><a href="about.html">About</a><a href="events.html">Services</a><a href="creatives.html">Call for Creatives</a><a href="snail-mail.html">Snail Mail</a></nav>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="about.html">About</a><a href="events.html">Services</a><a href="creatives.html">Call for Creatives</a><a href="snail-mail.html">Snail Mail</a><a href="faq.html">FAQ</a></nav>
     <nav class="lang-switch lang-foot" aria-label="Language / Idioma"><a href="snail-mail.html" hreflang="en" lang="en" aria-current="true"><abbr title="English">EN</abbr></a><a href="es/snail-mail.html" hreflang="es" lang="es"><abbr title="Español">ES</abbr></a><a href="pt/snail-mail.html" hreflang="pt-BR" lang="pt-BR"><abbr title="Português">PT</abbr></a></nav>
     <small><a href="tel:+19414449434">941.444.9434</a> · electricpalmsevents@gmail.com · Sarasota, FL · © 2026 · <a href="terms.html">Terms &amp; Privacy</a></small>
   </div>
